@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.0",
-    "@pollar/core": "^0.12.0",
     "axios": "^1.21.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
@@ -29,5 +28,8 @@
     "@types/node": "^22.13.4",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

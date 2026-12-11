@@ -1,10 +1,10 @@
 <template>
   <div v-if="isOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-    <div class="w-full max-w-lg bg-[#0E1424] border border-slate-800 rounded-3xl p-6 space-y-5 shadow-2xl relative overflow-hidden">
+    <div class="w-full max-w-lg bg-surface-1 border border-white/6 rounded-3xl p-6 space-y-5 shadow-2xl relative overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-white/6">
         <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-sm">
+          <div class="w-8 h-8 rounded-xl bg-violet-500/20 text-violet-400 flex items-center justify-center font-bold text-sm">
             🆔
           </div>
           <div>
@@ -16,7 +16,7 @@
       </div>
 
       <!-- Current Identity Card -->
-      <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 text-xs">
+      <div class="p-4 rounded-2xl bg-slate-900 border border-white/6 space-y-2 text-xs">
         <div class="flex items-center justify-between">
           <span class="text-slate-400 font-mono uppercase text-[10px]">Active Authenticated Account</span>
           <span
@@ -27,7 +27,7 @@
           </span>
         </div>
         <div class="font-bold text-slate-100 text-sm">{{ currentUser?.displayName }}</div>
-        <div class="p-2 rounded-xl bg-slate-950 border border-slate-800/80 font-mono text-[11px] text-blue-400 break-all select-all">
+        <div class="p-2 rounded-xl bg-slate-950 border border-white/6/80 font-mono text-[11px] text-violet-400 break-all select-all">
           {{ currentUser?.did }}
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 font-mono">
@@ -50,12 +50,12 @@
             class="w-full p-3 rounded-2xl border text-left transition-all flex items-center justify-between group"
             :class="[
               currentUser?.did === acc.did
-                ? 'bg-blue-950/40 border-blue-500/80 shadow-md shadow-blue-500/10'
-                : 'bg-slate-900/60 hover:bg-slate-900 border-slate-800 hover:border-slate-700'
+                ? 'bg-violet-950/40 border-violet-500/80 shadow-md shadow-violet-500/10'
+                : 'bg-slate-900/60 hover:bg-slate-900 border-white/6 hover:border-white/10'
             ]"
           >
             <div class="space-y-0.5">
-              <div class="text-xs font-bold text-white group-hover:text-blue-300 flex items-center gap-1.5">
+              <div class="text-xs font-bold text-white group-hover:text-violet-300 flex items-center gap-1.5">
                 <span>{{ acc.deviceType === 'mobile' ? '📱' : '💻' }}</span>
                 <span>{{ acc.label }}</span>
                 <span v-if="currentUser?.did === acc.did" class="text-[10px] text-emerald-400 font-mono font-normal">
@@ -66,7 +66,7 @@
                 {{ acc.did.slice(0, 22) }}... • {{ acc.authMethod }}
               </div>
             </div>
-            <span class="text-xs text-blue-400 font-mono font-bold group-hover:translate-x-0.5 transition-transform">
+            <span class="text-xs text-violet-400 font-mono font-bold group-hover:translate-x-0.5 transition-transform">
               {{ currentUser?.did === acc.did ? '✓' : 'Switch ➔' }}
             </span>
           </button>
@@ -74,7 +74,7 @@
       </div>
 
       <!-- Custom DID Login (Arbitrary DID / Web3 Wallet / Passkey) -->
-      <div class="space-y-2 pt-2 border-t border-slate-800">
+      <div class="space-y-2 pt-2 border-t border-white/6">
         <label class="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider block">
           Or Enter Custom DID:
         </label>
@@ -82,13 +82,13 @@
           <input
             v-model="customDidInput"
             type="text"
-            placeholder="did:key:z6Mku... or did:pkh:stellar:..."
-            class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white font-mono placeholder:text-slate-600 outline-none focus:border-blue-500"
+            placeholder="did:key:z6Mku..."
+            class="flex-1 bg-slate-900 border border-white/6 rounded-xl px-3 py-2.5 text-xs text-white font-mono placeholder:text-slate-600 outline-none focus:border-violet-500"
           />
           <button
             @click="handleCustomLogin"
             :disabled="!customDidInput.trim()"
-            class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-mono font-bold transition-all shrink-0"
+            class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-mono font-bold transition-all shrink-0"
           >
             Log In
           </button>
@@ -96,7 +96,7 @@
       </div>
 
       <!-- Footer Actions -->
-      <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
+      <div class="flex items-center justify-between pt-3 border-t border-white/6 text-xs">
         <button
           @click="handleLogout"
           class="text-rose-400 hover:text-rose-300 font-mono flex items-center gap-1"

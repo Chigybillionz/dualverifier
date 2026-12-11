@@ -8,47 +8,65 @@ export default {
   theme: {
     extend: {
       colors: {
-        command: {
-          950: '#05070e',
-          900: '#090d19',
-          850: '#0d1324',
-          800: '#121a30',
-          750: '#182342',
-          700: '#1f2d52',
-          600: '#2c3e6f',
+        obsidian: {
+          950: '#0a0b12',
+          900: '#12131a',
+          850: '#171822',
+          800: '#1c1d2a',
+          750: '#23243a',
+          700: '#2c2d44',
         },
-        glow: {
-          blue: '#00d2ff',
-          neon: '#00f0ff',
-          deep: '#0052ff',
-          amber: '#f59e0b',
-          crimson: '#ff3366',
-          emerald: '#10b981',
-        }
+        surface: {
+          1: '#161724',
+          2: '#1d1e2e',
+          3: '#24253a',
+        },
+        violet: {
+          200: '#ddd6fe',
+          300: '#c4b5fd',
+          400: '#a78bfa',
+          500: '#8b5cf6',
+          600: '#7c3aed',
+          700: '#6d28d9',
+          800: '#5b21b6',
+          900: '#4c1d95',
+          950: '#2e1065',
+        },
+        emerald: {
+          400: '#34d399',
+          500: '#10b981',
+          600: '#059669',
+        },
+        crimson: {
+          400: '#f87171',
+          500: '#ef4444',
+          600: '#dc2626',
+        },
+        amber: {
+          400: '#fbbf24',
+          500: '#f59e0b',
+          600: '#d97706',
+        },
       },
       fontFamily: {
-        mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Red Hat Display', 'system-ui', 'sans-serif'],
+        sans: ['Commissioner', 'system-ui', 'sans-serif'],
+        mono: ['Reddit Mono', 'JetBrains Mono', 'monospace'],
       },
       boxShadow: {
-        'glow-blue': '0 0 25px -5px rgba(0, 210, 255, 0.4)',
-        'glow-amber': '0 0 25px -5px rgba(245, 158, 11, 0.4)',
-        'glow-crimson': '0 0 25px -5px rgba(255, 51, 102, 0.4)',
-        'glow-card': '0 10px 40px -10px rgba(0, 112, 243, 0.25)',
+        'hairline': '0 0 0 1px rgba(255,255,255,0.06)',
+        'violet-glow': '0 0 24px -6px rgba(139,92,246,0.45)',
+        'card': '0 8px 30px -8px rgba(0,0,0,0.5)',
+      },
+      borderRadius: {
+        '2xl': '1rem',
+        '3xl': '1.25rem',
+        '4xl': '1.5rem',
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'border-beam': 'borderBeam 4s linear infinite',
       },
-      keyframes: {
-        borderBeam: {
-          '0%': { 'border-color': 'rgba(0, 210, 255, 0.2)' },
-          '50%': { 'border-color': 'rgba(0, 210, 255, 0.8)' },
-          '100%': { 'border-color': 'rgba(0, 210, 255, 0.2)' },
-        }
-      }
     },
   },
   plugins: [],
-}
-
+}

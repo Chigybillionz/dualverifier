@@ -34,10 +34,10 @@ async function testAllBanksSuite() {
       currency: 'NGN'
     });
 
-    const isOk = res.status === 'VERIFIED' && res.pollarAnchor.escrowStatus === 'ESCROW_RELEASED';
+    const isOk = res.status === 'VERIFIED' && res.receiptAnchor.escrowStatus === 'ESCROW_RELEASED';
     if (isOk) {
       passed++;
-      console.log(`  ✓ [${b.name}] => ${res.status} | Escrow: ${res.pollarAnchor.escrowStatus} | Rail: ${res.routingPipeline.sender.institution}`);
+      console.log(`  ✓ [${b.name}] => ${res.status} | Escrow: ${res.receiptAnchor.escrowStatus} | Rail: ${res.routingPipeline.sender.institution}`);
     } else {
       console.error(`  ✗ [${b.name}] FAILED: Status=${res.status}, Badge=${res.badgeTitle}`);
     }

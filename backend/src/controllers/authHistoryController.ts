@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { authHistoryDatabase } from '../services/authHistoryDatabase.js';
-import { pollarRegistry } from '../services/pollarRegistry.js';
+import { receiptRegistry } from '../services/receiptRegistry.js';
 
 export class AuthHistoryController {
   /**
@@ -22,7 +22,7 @@ export class AuthHistoryController {
       if (!did || typeof did !== 'string' || did.trim().length < 5) {
         res.status(400).json({
           success: false,
-          error: 'Valid DID identifier is required (e.g. did:key:... or did:pkh:stellar:...)'
+          error: 'Valid DID identifier is required (e.g. did:key:...)'
         });
         return;
       }
@@ -252,15 +252,15 @@ export class AuthHistoryController {
 
       const rec = deleteResult.deletedRecord!;
 
-      // Automatically reset replay anchor in Pollar registry so the receipt can be re-verified
+      // Automatically reset replay anchor in receipt registry so the receipt can be re-verified
       if (rec.transactionReference) {
-        pollarRegistry.resetReceiptAnchor(rec.transactionReference);
+        receiptRegistry.resetReceiptAnchor(rec.transactionReference);
       }
       if (rec.verificationResult?.proofHash) {
-        pollarRegistry.resetReceiptAnchor(rec.verificationResult.proofHash);
+        receiptRegistry.resetReceiptAnchor(rec.verificationResult.proofHash);
       }
-      if (rec.verificationResult?.stellarTxHash) {
-        pollarRegistry.resetReceiptAnchor(rec.verificationResult.stellarTxHash);
+      if (rec.verificationResult?.anchorTxId) {
+        receiptRegistry.resetReceiptAnchor(rec.verificationResult.anchorTxId);
       }
 
       res.status(200).json({
@@ -291,13 +291,13 @@ export class AuthHistoryController {
       // Reset replay anchors for all deleted user receipts
       for (const rec of result.deletedRecords) {
         if (rec.transactionReference) {
-          pollarRegistry.resetReceiptAnchor(rec.transactionReference);
+          receiptRegistry.resetReceiptAnchor(rec.transactionReference);
         }
         if (rec.verificationResult?.proofHash) {
-          pollarRegistry.resetReceiptAnchor(rec.verificationResult.proofHash);
+          receiptRegistry.resetReceiptAnchor(rec.verificationResult.proofHash);
         }
-        if (rec.verificationResult?.stellarTxHash) {
-          pollarRegistry.resetReceiptAnchor(rec.verificationResult.stellarTxHash);
+        if (rec.verificationResult?.anchorTxId) {
+          receiptRegistry.resetReceiptAnchor(rec.verificationResult.anchorTxId);
         }
       }
 
@@ -328,7 +328,7 @@ export class AuthHistoryController {
         return;
       }
 
-      const resetResult = pollarRegistry.resetReceiptAnchor(target);
+      const resetResult = receiptRegistry.resetReceiptAnchor(target);
       res.status(200).json({
         success: true,
         message: 'Receipt replay anchor reset successfully. You can now redo verification.',

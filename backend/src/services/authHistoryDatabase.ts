@@ -216,21 +216,21 @@ export class AuthHistoryDatabase {
       deviceId: 'dev_macbook_pro_bob',
       deviceName: 'MacBook Pro M3',
       deviceType: 'desktop',
-      authenticationMethod: 'DID_POLLAR_WEB3',
+      authenticationMethod: 'DID_KEY_PASSKEY',
       verificationStatus: 'SUCCESS',
       ipAddress: '105.112.45.xxx',
       userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
-      transactionReference: 'a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
+      transactionReference: '000013260315143022100004998231',
       verificationResult: {
-        rail: 'POLLAR_STELLAR',
+        rail: 'LOCAL_BANK',
         badgeTitle: 'VERIFIED AUTHENTIC',
         badgeColor: 'emerald',
-        sender: 'GDPOLLAR...COMMERCE3LAGOS01',
-        receiver: 'Lekki Gadget Depot Ltd',
-        amount: '98.68 USDC (₦150,000)',
-        currency: 'USDC',
+        sender: 'Guaranty Trust Bank (GTBank):Chibuike Okonkwo',
+        receiver: 'OPay Digital Services Limited:Lekki Gadget Depot Ltd',
+        amount: '₦150,000.00',
+        currency: 'NGN',
         proofHash: '0xa8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
-        stellarTxHash: 'a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
+        anchorTxId: 'a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
         flags: []
       },
       isDeveloperLog: false,
@@ -401,7 +401,7 @@ export class AuthHistoryDatabase {
     verificationStatus: VerificationStatus;
     transactionReference: string;
     verificationResult: {
-      rail: 'LOCAL_BANK' | 'POLLAR_STELLAR' | 'ONCHAIN';
+      rail: 'LOCAL_BANK';
       badgeTitle: string;
       badgeColor: 'blue' | 'amber' | 'crimson' | 'emerald';
       sender: string;
@@ -409,7 +409,7 @@ export class AuthHistoryDatabase {
       amount: string;
       currency: string;
       proofHash: string;
-      stellarTxHash?: string;
+      anchorTxId?: string;
       memoText?: string;
       flags: string[];
     };

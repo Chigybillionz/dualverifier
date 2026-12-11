@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authHistoryController } from '../controllers/authHistoryController.js';
 import { requireAuth, requireRole } from '../middleware/authMiddleware.js';
-import { pollarRegistry } from '../services/pollarRegistry.js';
+import { receiptRegistry } from '../services/receiptRegistry.js';
 
 const router = Router();
 
@@ -49,8 +49,8 @@ router.post('/verify/reset-receipt', (req, res) => {
   authHistoryController.resetReceipt(req, res);
 });
 
-router.post('/pollar/reset/:identifier', (req, res) => {
-  const result = pollarRegistry.resetReceiptAnchor(req.params.identifier);
+router.post('/receipts/reset/:identifier', (req, res) => {
+  const result = receiptRegistry.resetReceiptAnchor(req.params.identifier);
   res.status(200).json({ success: true, clearedCount: result.clearedCount });
 });
 

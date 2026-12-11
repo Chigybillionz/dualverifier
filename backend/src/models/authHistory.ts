@@ -6,7 +6,7 @@ export type DeviceType = 'mobile' | 'desktop' | 'tablet' | 'unknown';
 
 export interface User {
   id: string; // usr_xxx
-  did: string; // e.g. did:key:z6Mku... or did:pkh:stellar:...
+  did: string; // e.g. did:key:z6Mku...
   role: UserRole;
   displayName: string;
   createdAt: string;
@@ -28,7 +28,7 @@ export interface Session {
 }
 
 export interface VerificationResultSummary {
-  rail: 'LOCAL_BANK' | 'POLLAR_STELLAR' | 'ONCHAIN';
+  rail: 'LOCAL_BANK';
   badgeTitle: string;
   badgeColor: 'blue' | 'amber' | 'crimson' | 'emerald';
   sender: string;
@@ -36,7 +36,7 @@ export interface VerificationResultSummary {
   amount: string;
   currency: string;
   proofHash: string;
-  stellarTxHash?: string;
+  anchorTxId?: string;
   memoText?: string;
   flags: string[];
 }
@@ -53,7 +53,7 @@ export interface AuthenticationHistoryRecord {
   verificationStatus: VerificationStatus;
   ipAddress: string; // Privacy-preserving IP metadata
   userAgent: string;
-  transactionReference: string; // NIBSS Session ID or Stellar TxID or proofHash
+  transactionReference: string; // NIBSS Session ID or proofHash
   verificationResult: VerificationResultSummary;
   isDeveloperLog: boolean; // Diagnostic flag
   createdAt: string; // ISO 8601

@@ -3,10 +3,10 @@
     class="blue-card-print relative rounded-2xl overflow-hidden transition-all duration-300 shadow-xl border backdrop-blur-xl"
     :class="[
       card.status === 'VERIFIED'
-        ? 'bg-[#0F1624] border-emerald-500/40 shadow-emerald-500/10'
+        ? 'bg-surface-1 border-emerald-500/40 shadow-emerald-500/10'
         : card.status === 'DUPLICATE'
-        ? 'bg-[#0F1624] border-amber-500/50 shadow-amber-500/10'
-        : 'bg-[#0F1624] border-rose-500/50 shadow-rose-500/10'
+        ? 'bg-surface-1 border-amber-500/50 shadow-amber-500/10'
+        : 'bg-surface-1 border-rose-500/50 shadow-rose-500/10'
     ]"
   >
     <!-- 1. VERDICT HERO BANNER (HCI Gulf of Evaluation: Instant Status Perception) -->
@@ -58,7 +58,7 @@
                   : 'bg-rose-950 text-rose-300 border border-rose-800'
               ]"
             >
-              {{ card.rail === 'LOCAL_BANK' ? 'NIBSS Bank Rail + Pollar Escrow' : 'Pollar Stellar Rail' }}
+              NIBSS Bank Rail
             </span>
             <span class="text-xs text-slate-400 font-mono">{{ formatTimestamp(card.timestamp) }}</span>
           </div>
@@ -97,17 +97,17 @@
 
         <button
           @click="$emit('open-certificate', card)"
-          class="px-3 sm:px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-bold flex items-center space-x-1.5 shadow-md shadow-blue-500/20 active:scale-95 transition-all whitespace-nowrap"
+          class="px-3 sm:px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono font-bold flex items-center space-x-1.5 shadow-md shadow-violet-500/20 active:scale-95 transition-all whitespace-nowrap"
         >
           <span>📜 Attestation Certificate</span>
         </button>
 
         <button
           @click="copyProofHash"
-          class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-300 border border-slate-800 hover:border-slate-700 text-xs font-mono flex items-center space-x-1.5 transition-colors whitespace-nowrap"
+          class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-300 border border-white/6 hover:border-white/10 text-xs font-mono flex items-center space-x-1.5 transition-colors whitespace-nowrap"
           title="Copy proof hash"
         >
-          <svg class="w-3.5 h-3.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-3.5 h-3.5 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
           <span>{{ copied ? 'Copied!' : 'Hash' }}</span>
@@ -117,41 +117,40 @@
 
     <!-- 2. CORE TRANSFER SUMMARY (Gestalt Common Region & Nielsen Minimalist Design) -->
     <div class="p-4 sm:p-6 space-y-5 sm:space-y-6">
-      <!-- Big Amount & Pollar Escrow Banner -->
+      <!-- Big Amount Banner -->
       <div class="flex flex-col sm:flex-row justify-between gap-4 p-4 rounded-xl bg-black/30 border border-white/5">
         <div>
           <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 block mb-0.5">Transfer Amount</span>
           <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {{ card.routingPipeline?.receiver?.amountFormatted || '₦0.00' }}
           </div>
-          <span v-if="card.routingPipeline?.receiver?.multiCurrency?.usdc" class="text-xs text-blue-400 font-mono font-medium">
+          <span v-if="card.routingPipeline?.receiver?.multiCurrency?.usdc" class="text-xs text-violet-400 font-mono font-medium">
             ≈ {{ card.routingPipeline.receiver.multiCurrency.usdc }}
           </span>
         </div>
 
-        <!-- Pollar Escrow Release Pill -->
-        <div class="sm:text-right p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Pollar Web3 Settlement</span>
+        <!-- Verification Status Pill -->
+        <div class="sm:text-right p-3 rounded-xl bg-slate-950/80 border border-white/6">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Verification Status</span>
           <div class="flex items-center sm:justify-end space-x-2">
             <span
               class="w-2 h-2 rounded-full"
-              :class="card.status === 'VERIFIED' ? 'bg-emerald-400' : 'bg-rose-500'"
+              :class="card.status === 'VERIFIED' ? 'bg-emerald-400' : card.status === 'DUPLICATE' ? 'bg-amber-400' : 'bg-rose-500'"
             ></span>
             <span
               class="text-xs font-bold font-mono"
-              :class="card.status === 'VERIFIED' ? 'text-emerald-400' : 'text-rose-400'"
+              :class="card.status === 'VERIFIED' ? 'text-emerald-400' : card.status === 'DUPLICATE' ? 'text-amber-400' : 'text-rose-400'"
             >
-              {{ card.status === 'VERIFIED' ? 'Escrow Released (Gasless)' : 'Escrow Locked' }}
+              {{ card.status === 'VERIFIED' ? 'Verified Authentic' : card.status === 'DUPLICATE' ? 'Duplicate Blocked' : 'Tampered / Invalid' }}
             </span>
           </div>
-          <span class="text-[10px] text-slate-400 block font-mono mt-0.5">0 XLM Fee (Sponsored by Pollar)</span>
         </div>
       </div>
 
       <!-- Human-Friendly Transfer Routing Details -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <!-- Sender Box -->
-        <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1 min-w-0">
+        <div class="p-4 rounded-xl bg-slate-900/60 border border-white/6 space-y-1 min-w-0">
           <div class="flex items-center justify-between text-xs text-slate-400">
             <span>Sender</span>
             <span class="text-[10px] text-emerald-400 font-mono">Bank Verified</span>
@@ -166,7 +165,7 @@
         </div>
 
         <!-- Receiver Box -->
-        <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1 min-w-0">
+        <div class="p-4 rounded-xl bg-slate-900/60 border border-white/6 space-y-1 min-w-0">
           <div class="flex items-center justify-between text-xs text-slate-400">
             <span>Beneficiary (Merchant)</span>
             <span class="text-[10px] text-emerald-400 font-mono">Settlement Ready</span>
@@ -181,7 +180,7 @@
       </div>
 
       <!-- Session Reference / FinTech ID -->
-      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-mono text-xs break-all">
+      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-white/6 flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-mono text-xs break-all">
         <span class="text-slate-400 shrink-0">Transaction Reference / NIBSS ID:</span>
         <span class="text-slate-200 font-bold tracking-wider select-all break-all">
           {{ card.routingPipeline?.rail?.identifier || 'N/A' }}
@@ -203,39 +202,34 @@
       </div>
 
       <!-- 3. COLLAPSIBLE DEEP FORENSICS ACCORDION (Nielsen #8 & #10: Progressive Disclosure) -->
-      <div class="border-t border-slate-800 pt-4">
+      <div class="border-t border-white/6 pt-4">
         <button
           @click="showDetails = !showDetails"
-          class="w-full py-2.5 px-4 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-slate-800 text-xs font-mono text-slate-300 flex items-center justify-between transition-colors"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-900/80 hover:bg-slate-850 border border-white/6 text-xs font-mono text-slate-300 flex items-center justify-between transition-colors"
         >
           <div class="flex items-center space-x-2">
             <span>🔬</span>
             <span class="font-semibold text-white">Cryptographic Proof & Blockchain Ledger Details</span>
           </div>
-          <span class="text-blue-400">{{ showDetails ? '▲ Hide Details' : '▼ View Deep Forensics' }}</span>
+          <span class="text-violet-400">{{ showDetails ? '▲ Hide Details' : '▼ View Deep Forensics' }}</span>
         </button>
 
         <!-- Deep Forensics Details Drawer -->
-        <div v-if="showDetails" class="mt-3 p-4 rounded-xl bg-slate-950 border border-slate-800/80 space-y-4 text-xs font-mono">
-          <!-- Pollar Stellar Anchor Details -->
-          <div v-if="card.pollarAnchor" class="space-y-2">
-            <span class="text-emerald-400 font-bold block border-b border-slate-800 pb-1">⚡ Stellar On-Chain Anchor:</span>
+        <div v-if="showDetails" class="mt-3 p-4 rounded-xl bg-slate-950 border border-white/6/80 space-y-4 text-xs font-mono">
+          <!-- Receipt Anchor Details (Anti-Replay Registry) -->
+          <div v-if="card.receiptAnchor" class="space-y-2">
+            <span class="text-emerald-400 font-bold block border-b border-white/6 pb-1">Receipt Anchor (Anti-Replay):</span>
             <div class="space-y-1 text-slate-400 text-[11px]">
-              <div><span class="text-slate-500">Stellar Tx Hash: </span>
-                <a :href="card.pollarAnchor.explorerUrl" target="_blank" class="text-blue-400 hover:underline">
-                  {{ card.pollarAnchor.stellarTxHash }} ↗
-                </a>
-              </div>
-              <div><span class="text-slate-500">Ledger Sequence: </span>#{{ card.pollarAnchor.stellarLedgerSeq }}</div>
-              <div><span class="text-slate-500">Merchant Pollar Wallet: </span>{{ card.pollarAnchor.merchantPollarWallet }}</div>
-              <div><span class="text-slate-500">Gas Sponsorship: </span>{{ card.pollarAnchor.sponsorFee }}</div>
-              <div><span class="text-slate-500">Anchored Memo: </span>{{ card.pollarAnchor.stellarMemoText }}</div>
+              <div><span class="text-slate-500">Anchor ID: </span>{{ card.receiptAnchor.anchorTxId }}</div>
+              <div><span class="text-slate-500">Claim Count: </span>{{ card.receiptAnchor.claimCount }}</div>
+              <div><span class="text-slate-500">First Anchored: </span>{{ card.receiptAnchor.firstAnchoredIso }}</div>
+              <div><span class="text-slate-500">Anchored Memo: </span>{{ card.receiptAnchor.memoText }}</div>
             </div>
           </div>
 
           <!-- NIBSS Mathematical Segment Breakdown -->
           <div v-if="card.forensics?.nibssAnalysis" class="space-y-2">
-            <span class="text-blue-400 font-bold block border-b border-slate-800 pb-1">📐 NIBSS 30-Digit Decoding:</span>
+            <span class="text-violet-400 font-bold block border-b border-white/6 pb-1">📐 NIBSS 30-Digit Decoding:</span>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
               <div class="p-2.5 rounded bg-slate-900">
                 <span class="text-slate-500 block text-[10px]">Bank Code (Digits 1-6)</span>

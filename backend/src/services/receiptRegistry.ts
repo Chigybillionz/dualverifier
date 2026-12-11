@@ -1,8 +1,8 @@
 import crypto from 'crypto';
 
-export type PollarSettlementStatus = 'NEW_VERIFIED_SETTLEMENT' | 'DUPLICATE_REPLAY_DETECTED';
+export type ReceiptSettlementStatus = 'NEW_VERIFIED_SETTLEMENT' | 'DUPLICATE_REPLAY_DETECTED';
 
-export interface PollarAnchorRecord {
+export interface ReceiptAnchorRecord {
   proofHash: string;            // SHA-256 fingerprint: SHA256(sessionId_or_txid + amount + timestamp)
   sessionIdOrTxId: string;      // 30-digit NIBSS session ID or 24-digit FinTech ref
   sender: string;
@@ -14,16 +14,16 @@ export interface PollarAnchorRecord {
   claimedByMerchant: string;    // Merchant branch, wallet or terminal
   claimCount: number;           // 1 for original, >1 indicates duplicate replay attempt
   isReplay: boolean;
-  stellarTxHash: string;        // Stellar Transaction Hash
-  stellarLedgerSeq: number;     // Stellar ledger sequence
-  stellarNetwork: 'testnet' | 'public';
+  anchorTxId: string;        // Stellar Transaction Hash
+  anchorSeq: number;     // Stellar ledger sequence
+  anchorNetwork: 'testnet' | 'public';
   explorerUrl: string;          // stellar.expert explorer URL
-  merchantPollarWallet: string; // Stellar public key (G...)
+  merchantWallet: string; // Stellar public key (G...)
   payoutAsset: string;          // e.g. "USDC"
   payoutAmount: string;         // Converted USDC amount
   gaslessSponsored: boolean;    // Pollar fee-bump / sponsored transaction (0 gas for user)
   sponsorFee: string;           // "0.00000 XLM (Sponsored by Pollar Paymaster)"
-  stellarMemoText: string;      // Up to 28-char text or hex hash memo anchored in Stellar tx
+  memoText: string;      // Up to 28-char text or hex hash memo anchored in Stellar tx
   memoMetadata: {
     protocol: string;
     network: string;
@@ -48,8 +48,8 @@ export interface NibssClearingRecord {
   settled: boolean;
 }
 
-export class PollarRegistry {
-  private registry: Map<string, PollarAnchorRecord> = new Map();
+export class ReceiptRegistry {
+  private registry: Map<string, ReceiptAnchorRecord> = new Map();
   private nibssClearingDatabase: Map<string, NibssClearingRecord> = new Map();
   private currentStellarLedger = 51842091; // Recent Stellar testnet ledger
 
@@ -113,7 +113,7 @@ export class PollarRegistry {
         flags: [
           `NIBSS CLEARING SWITCH INQUIRY: Reference ID [${cleanId}] does not match any settled transaction in the Central Bank / NIBSS inter-bank settlement gateway.`,
           'Integrity Warning: Reference format invalid or incomplete. No clearing bank has settled this transaction.',
-          'Pollar Escrow Protection: Escrow locked. Merchant funds remain protected.'
+          'Replay Protection: Escrow locked. Merchant funds remain protected.'
         ]
       };
     }
@@ -125,7 +125,7 @@ export class PollarRegistry {
         clearingAmount: clearing.amount,
         flags: [
           `CRITICAL AMOUNT TAMPER: NIBSS inter-bank clearing switch settled exactly ₦${clearing.amount.toLocaleString()} for this Session ID, but presented receipt claims ₦${params.amount.toLocaleString()}! Discrepancy of ₦${Math.abs(clearing.amount - params.amount).toLocaleString()}. Fake-alert visual editing detected.`,
-          'Pollar Escrow Action: Settlement aborted. Merchant wallet protected against altered amount.'
+          'Replay Protection Action: Settlement aborted. Merchant wallet protected against altered amount.'
         ]
       };
     }
@@ -142,7 +142,7 @@ export class PollarRegistry {
           clearingReceiver: clearing.receiverName,
           flags: [
             `COUNTERPARTY FORGERY DETECTED: NIBSS clearing gateway settled reference [${cleanId}] to [${clearing.receiverName}], but presented receipt displays beneficiary [${params.receiverName}]! Receipt text has been altered.`,
-            'Pollar Escrow Action: Escrow locked. Payout aborted.'
+            'Replay Protection Action: Escrow locked. Payout aborted.'
           ]
         };
       }
@@ -284,7 +284,7 @@ export class PollarRegistry {
     const normTime = (params.timestamp || '').trim();
     const normCurrency = (params.currency || 'NGN').toUpperCase();
 
-    const raw = `POLLAR_STELLAR_DUALVERIFIER_PROOF_V1:${normId}:${normAmount}:${normTime}:${normCurrency}`;
+    const raw = `RECEIPT_ANCHOR_PROOF_V1:${normId}:${normAmount}:${normTime}:${normCurrency}`;
     const hash = crypto.createHash('sha256').update(raw).digest('hex');
     return `0x${hash}`;
   }
@@ -302,8 +302,8 @@ export class PollarRegistry {
     merchantId?: string;
     merchantWallet?: string;
   }): Promise<{
-    status: PollarSettlementStatus;
-    record: PollarAnchorRecord;
+    status: ReceiptSettlementStatus;
+    record: ReceiptAnchorRecord;
     isReplay: boolean;
     claimCount: number;
     firstVerifiedAtIso: string;
@@ -324,7 +324,7 @@ export class PollarRegistry {
     const isExplicitReplayDemo = merchant.includes('Replay') || merchant.includes('Victoria Island');
 
     if (isDemo1 && !isExplicitReplayDemo) {
-      const demo1Record: PollarAnchorRecord = {
+      const demo1Record: ReceiptAnchorRecord = {
         proofHash,
         sessionIdOrTxId: params.sessionIdOrTxId,
         sender: params.sender || 'Guaranty Trust Bank (GTBank):Chibuike Okonkwo',
@@ -336,16 +336,16 @@ export class PollarRegistry {
         claimedByMerchant: 'Lekki Gadget Depot Ltd (Terminal #04)',
         claimCount: 1,
         isReplay: false,
-        stellarTxHash: 'a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
-        stellarLedgerSeq: 51842010,
-        stellarNetwork: 'testnet',
+        anchorTxId: 'a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
+        anchorSeq: 51842010,
+        anchorNetwork: 'testnet',
         explorerUrl: 'https://stellar.expert/explorer/testnet/tx/a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
-        merchantPollarWallet: 'GDPOLLAR7VERIFIER4STELLAR9COMMERCE3LAGOS01',
+        merchantWallet: 'GDPOLLAR7VERIFIER4STELLAR9COMMERCE3LAGOS01',
         payoutAsset: 'USDC',
         payoutAmount: '98.68',
         gaslessSponsored: true,
         sponsorFee: '0.00000 XLM (Sponsored by Pollar Paymaster)',
-        stellarMemoText: 'DV:151430221000049982',
+        memoText: 'DV:151430221000049982',
         memoMetadata: {
           protocol: 'DualVerifier-Pollar-v1',
           network: 'Stellar Testnet',
@@ -368,7 +368,7 @@ export class PollarRegistry {
     }
 
     if (isExplicitReplayDemo) {
-      const demo4Record: PollarAnchorRecord = {
+      const demo4Record: ReceiptAnchorRecord = {
         proofHash,
         sessionIdOrTxId: params.sessionIdOrTxId,
         sender: params.sender || 'Guaranty Trust Bank (GTBank):Chibuike Okonkwo',
@@ -387,16 +387,16 @@ export class PollarRegistry {
             merchant: 'Victoria Island Branch (Replay Attempt)'
           }
         ],
-        stellarTxHash: 'a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
-        stellarLedgerSeq: 51842010,
-        stellarNetwork: 'testnet',
+        anchorTxId: 'a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
+        anchorSeq: 51842010,
+        anchorNetwork: 'testnet',
         explorerUrl: 'https://stellar.expert/explorer/testnet/tx/a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
-        merchantPollarWallet: 'GDPOLLAR7VERIFIER4STELLAR9COMMERCE3LAGOS01',
+        merchantWallet: 'GDPOLLAR7VERIFIER4STELLAR9COMMERCE3LAGOS01',
         payoutAsset: 'USDC',
         payoutAmount: '98.68',
         gaslessSponsored: true,
         sponsorFee: '0.00000 XLM (Sponsored by Pollar Paymaster)',
-        stellarMemoText: 'DV:151430221000049982',
+        memoText: 'DV:151430221000049982',
         memoMetadata: {
           protocol: 'DualVerifier-Pollar-v1',
           network: 'Stellar Testnet',
@@ -441,16 +441,16 @@ export class PollarRegistry {
     }
 
     // Generate simulated deterministic Stellar transaction hash anchored on testnet
-    const stellarTxHash = crypto.createHash('sha256')
+    const anchorTxId = crypto.createHash('sha256')
       .update(`STELLAR_TX:${proofHash}:${nowSec}`)
       .digest('hex');
 
     this.currentStellarLedger += Math.floor(Math.random() * 3) + 1;
 
     // Stellar memo: 28-char text memo or 32-byte hash
-    const stellarMemoText = `DV:${params.sessionIdOrTxId.slice(-18)}`;
+    const memoText = `DV:${params.sessionIdOrTxId.slice(-18)}`;
 
-    const record: PollarAnchorRecord = {
+    const record: ReceiptAnchorRecord = {
       proofHash,
       sessionIdOrTxId: params.sessionIdOrTxId,
       sender: params.sender,
@@ -462,16 +462,16 @@ export class PollarRegistry {
       claimedByMerchant: merchant,
       claimCount: 1,
       isReplay: false,
-      stellarTxHash,
-      stellarLedgerSeq: this.currentStellarLedger,
-      stellarNetwork: 'testnet',
-      explorerUrl: `https://stellar.expert/explorer/testnet/tx/${stellarTxHash}`,
-      merchantPollarWallet: targetWallet,
+      anchorTxId,
+      anchorSeq: this.currentStellarLedger,
+      anchorNetwork: 'testnet',
+      explorerUrl: `https://stellar.expert/explorer/testnet/tx/${anchorTxId}`,
+      merchantWallet: targetWallet,
       payoutAsset: 'USDC',
       payoutAmount: usdcEquiv,
       gaslessSponsored: true,
       sponsorFee: '0.00000 XLM (Sponsored by Pollar Paymaster)',
-      stellarMemoText,
+      memoText,
       memoMetadata: {
         protocol: 'DualVerifier-Pollar-v1',
         network: 'Stellar Testnet',
@@ -495,11 +495,11 @@ export class PollarRegistry {
     };
   }
 
-  getRecordByProofHash(proofHash: string): PollarAnchorRecord | undefined {
+  getRecordByProofHash(proofHash: string): ReceiptAnchorRecord | undefined {
     return this.registry.get(proofHash);
   }
 
-  getRecordBySessionId(sessionId: string): PollarAnchorRecord | undefined {
+  getRecordBySessionId(sessionId: string): ReceiptAnchorRecord | undefined {
     for (const record of this.registry.values()) {
       if (record.sessionIdOrTxId === sessionId) {
         return record;
@@ -508,13 +508,13 @@ export class PollarRegistry {
     return undefined;
   }
 
-  getAllRecords(): PollarAnchorRecord[] {
+  getAllRecords(): ReceiptAnchorRecord[] {
     return Array.from(this.registry.values()).sort((a, b) => b.firstVerifiedAt - a.firstVerifiedAt);
   }
 
   /**
    * Reset or un-anchor a receipt reference so users can redo verification.
-   * Can accept either a sessionIdOrTxId, a proofHash, or a stellarTxHash.
+   * Can accept either a sessionIdOrTxId, a proofHash, or a anchorTxId.
    */
   resetReceiptAnchor(identifier: string): { success: boolean; clearedCount: number } {
     if (!identifier) return { success: false, clearedCount: 0 };
@@ -527,7 +527,7 @@ export class PollarRegistry {
       const recSessionDigits = record.sessionIdOrTxId.replace(/[^0-9]/g, '');
       const matchSession = record.sessionIdOrTxId.toLowerCase() === cleanId ||
                            (cleanDigits.length >= 10 && recSessionDigits === cleanDigits);
-      const matchStellar = record.stellarTxHash?.toLowerCase() === cleanId;
+      const matchStellar = record.anchorTxId?.toLowerCase() === cleanId;
 
       if (matchHash || matchSession || matchStellar) {
         this.registry.delete(hash);
@@ -566,16 +566,16 @@ export class PollarRegistry {
       claimedByMerchant: 'Lekki Gadget Depot Ltd (Terminal #04)',
       claimCount: 1,
       isReplay: false,
-      stellarTxHash: demo1Tx,
-      stellarLedgerSeq: 51842010,
-      stellarNetwork: 'testnet',
+      anchorTxId: demo1Tx,
+      anchorSeq: 51842010,
+      anchorNetwork: 'testnet',
       explorerUrl: `https://stellar.expert/explorer/testnet/tx/${demo1Tx}`,
-      merchantPollarWallet: 'GDPOLLAR7VERIFIER4STELLAR9COMMERCE3LAGOS01',
+      merchantWallet: 'GDPOLLAR7VERIFIER4STELLAR9COMMERCE3LAGOS01',
       payoutAsset: 'USDC',
       payoutAmount: '98.68',
       gaslessSponsored: true,
       sponsorFee: '0.00000 XLM (Sponsored by Pollar Paymaster)',
-      stellarMemoText: 'DV:151430221000049982',
+      memoText: 'DV:151430221000049982',
       memoMetadata: {
         protocol: 'DualVerifier-Pollar-v1',
         network: 'Stellar Testnet',
@@ -609,16 +609,16 @@ export class PollarRegistry {
       claimedByMerchant: 'Ikeja Phone Hub (Terminal #01)',
       claimCount: 3,
       isReplay: true,
-      stellarTxHash: demo4Tx,
-      stellarLedgerSeq: 51841980,
-      stellarNetwork: 'testnet',
+      anchorTxId: demo4Tx,
+      anchorSeq: 51841980,
+      anchorNetwork: 'testnet',
       explorerUrl: `https://stellar.expert/explorer/testnet/tx/${demo4Tx}`,
-      merchantPollarWallet: 'GBIKEJA3PHONE9HUB7STELLAR2MERCHANT8LAGOS01',
+      merchantWallet: 'GBIKEJA3PHONE9HUB7STELLAR2MERCHANT8LAGOS01',
       payoutAsset: 'USDC',
       payoutAmount: '49.34',
       gaslessSponsored: true,
       sponsorFee: '0.00000 XLM (Sponsored by Pollar Paymaster)',
-      stellarMemoText: 'DV:151015001000049989',
+      memoText: 'DV:151015001000049989',
       memoMetadata: {
         protocol: 'DualVerifier-Pollar-v1',
         network: 'Stellar Testnet',
@@ -636,5 +636,5 @@ export class PollarRegistry {
   }
 }
 
-export const pollarRegistry = new PollarRegistry();
+export const receiptRegistry = new ReceiptRegistry();
 

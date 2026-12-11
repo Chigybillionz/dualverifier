@@ -10,7 +10,7 @@
         class="p-6 border-b flex items-center justify-between transition-colors"
         :class="[
           card.status === 'VERIFIED'
-            ? card.rail === 'LOCAL_BANK' ? 'bg-emerald-950/50 border-emerald-500/30' : 'bg-blue-950/50 border-blue-500/30'
+            ? card.rail === 'LOCAL_BANK' ? 'bg-emerald-950/50 border-emerald-500/30' : 'bg-violet-950/50 border-violet-500/30'
             : card.status === 'DUPLICATE'
             ? 'bg-amber-950/50 border-amber-500/30'
             : 'bg-rose-950/50 border-rose-500/30'
@@ -21,7 +21,7 @@
             class="w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-lg shadow-lg flex-shrink-0"
             :class="[
               card.status === 'VERIFIED'
-                ? card.rail === 'LOCAL_BANK' ? 'bg-emerald-500 text-slate-950' : 'bg-blue-500 text-white'
+                ? card.rail === 'LOCAL_BANK' ? 'bg-emerald-500 text-slate-950' : 'bg-violet-500 text-white'
                 : card.status === 'DUPLICATE'
                 ? 'bg-amber-500 text-slate-950'
                 : 'bg-rose-500 text-white'
@@ -35,7 +35,7 @@
               <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
                 DualVerifier Official Attestation Pass
               </span>
-              <span class="text-[10px] font-mono px-2 py-0.2 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              <span class="text-[10px] font-mono px-2 py-0.2 rounded-full bg-slate-800 text-slate-300 border border-white/10">
                 {{ proofId }}
               </span>
             </div>
@@ -44,7 +44,7 @@
               class="text-base sm:text-lg font-black tracking-tight"
               :class="[
                 card.status === 'VERIFIED'
-                  ? card.rail === 'LOCAL_BANK' ? 'text-emerald-400' : 'text-blue-400'
+                  ? card.rail === 'LOCAL_BANK' ? 'text-emerald-400' : 'text-violet-400'
                   : card.status === 'DUPLICATE'
                   ? 'text-amber-400'
                   : 'text-rose-400'
@@ -71,12 +71,12 @@
             <span>⚠️ REPLAY ATTACK INTERCEPTED</span>
           </div>
           <p class="leading-relaxed">
-            This receipt was previously settled on-chain. Pollar Stellar double-spend protection intercepted this duplicate claim attempt.
+            This receipt was previously verified. The anti-replay registry intercepted this duplicate claim attempt.
           </p>
         </div>
 
         <!-- Settlement Highlight Card -->
-        <div class="text-center py-4 px-6 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-1 print:border-black print:bg-slate-50">
+        <div class="text-center py-4 px-6 rounded-2xl bg-slate-950/70 border border-white/6 space-y-1 print:border-black print:bg-slate-50">
           <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Verified Cleared Settlement</p>
           <h2
             class="text-3xl sm:text-4xl font-black font-mono tracking-tight"
@@ -94,48 +94,48 @@
 
         <!-- Forensic Counterparty Summary Table -->
         <div class="space-y-3 text-xs font-sans">
-          <div class="grid grid-cols-2 py-2 border-b border-slate-800 print:border-slate-300">
+          <div class="grid grid-cols-2 py-2 border-b border-white/6 print:border-slate-300">
             <span class="text-slate-400 font-medium">Originating Counterparty</span>
             <span class="text-right font-bold text-white print:text-black">{{ card.routingPipeline.sender.identifier }}</span>
           </div>
 
-          <div class="grid grid-cols-2 py-2 border-b border-slate-800 print:border-slate-300">
+          <div class="grid grid-cols-2 py-2 border-b border-white/6 print:border-slate-300">
             <span class="text-slate-400 font-medium">Originating Institution / Pool</span>
             <span class="text-right font-mono font-medium text-slate-300 print:text-black">{{ card.routingPipeline.sender.institution }}</span>
           </div>
 
-          <div class="grid grid-cols-2 py-2 border-b border-slate-800 print:border-slate-300">
+          <div class="grid grid-cols-2 py-2 border-b border-white/6 print:border-slate-300">
             <span class="text-slate-400 font-medium">Destination Counterparty (Merchant)</span>
             <span class="text-right font-bold text-white print:text-black">{{ card.routingPipeline.receiver.identifier }}</span>
           </div>
 
-          <div class="grid grid-cols-2 py-2 border-b border-slate-800 print:border-slate-300">
+          <div class="grid grid-cols-2 py-2 border-b border-white/6 print:border-slate-300">
             <span class="text-slate-400 font-medium">Destination Channel / Address</span>
             <span class="text-right font-mono font-medium text-slate-300 truncate print:text-black" :title="card.routingPipeline.receiver.institution">
               {{ card.routingPipeline.receiver.institution }}
             </span>
           </div>
 
-          <div class="grid grid-cols-2 py-2 border-b border-slate-800 print:border-slate-300">
+          <div class="grid grid-cols-2 py-2 border-b border-white/6 print:border-slate-300">
             <span class="text-slate-400 font-medium">Rail Identifier / Reference</span>
-            <span class="text-right font-mono font-bold text-blue-400 truncate print:text-black" :title="card.routingPipeline.rail.identifier">
+            <span class="text-right font-mono font-bold text-violet-400 truncate print:text-black" :title="card.routingPipeline.rail.identifier">
               {{ card.routingPipeline.rail.identifier }}
             </span>
           </div>
 
-          <div class="py-2 border-b border-slate-800 print:border-slate-300 space-y-1">
+          <div class="py-2 border-b border-white/6 print:border-slate-300 space-y-1">
             <div class="flex justify-between">
               <span class="text-slate-400 font-medium">On-Chain Ledger Anchor & SHA-256 Fingerprint</span>
-              <span class="text-xs font-mono text-emerald-400 font-bold">Pollar / Stellar Verified</span>
+              <span class="text-xs font-mono text-emerald-400 font-bold">Local Receipt Verified</span>
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-950 font-mono text-[11px] text-slate-300 break-words border border-slate-800 print:border-slate-300 print:bg-white print:text-black">
+            <div class="p-2.5 rounded-xl bg-slate-950 font-mono text-[11px] text-slate-300 break-words border border-white/6 print:border-slate-300 print:bg-white print:text-black">
               {{ memoSealText }}
             </div>
           </div>
         </div>
 
         <!-- Inline SVG QR Code & Cryptographic Stamp -->
-        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-4 print:border-black print:bg-white">
+        <div class="p-4 rounded-2xl bg-slate-950 border border-white/6 flex items-center justify-between gap-4 print:border-black print:bg-white">
           <div class="flex items-center space-x-4">
             <!-- Inline SVG QR Code Generated Directly -->
             <div class="w-20 h-20 rounded-xl bg-white p-1.5 flex-shrink-0 shadow-md flex items-center justify-center">
@@ -146,7 +146,7 @@
             <div class="space-y-1 text-xs">
               <p class="font-bold text-white print:text-black font-mono">Scan to Verify Cryptographic Proof</p>
               <p class="text-[11px] text-slate-400 leading-tight">
-                Self-contained verification payload anchored via Pollar SDK (@pollar/core) on the Stellar blockchain.
+                Self-contained verification payload anchored in the local receipt registry.
               </p>
               <p class="text-[10px] font-mono text-emerald-400 print:text-black">
                 Hash: {{ card.proofHash.slice(0, 18) }}...{{ card.proofHash.slice(-8) }}
@@ -166,7 +166,7 @@
       </div>
 
       <!-- Footer Action Buttons (Excluded from Print) -->
-      <div class="p-6 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="p-6 bg-slate-950 border-t border-white/6 flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex items-center space-x-2">
           <!-- Print / Save as PDF Button -->
           <button
@@ -179,7 +179,7 @@
           <!-- Copy Shareable JSON -->
           <button
             @click="copyProofJson"
-            class="px-4 py-2.5 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 hover:border-blue-500/50 transition-all flex items-center space-x-2 active:scale-95"
+            class="px-4 py-2.5 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-750 text-slate-200 border border-white/10 hover:border-violet-500/50 transition-all flex items-center space-x-2 active:scale-95"
           >
             <span>📋 {{ copied ? 'Copied Proof JSON!' : 'Copy Proof JSON' }}</span>
           </button>
@@ -223,12 +223,12 @@ const proofId = computed(() => {
 const certificateTitle = computed(() => {
   if (props.card?.status === 'DUPLICATE') return 'DUPLICATE / ALREADY CLAIMED ATTESTATION';
   if (props.card?.rail === 'LOCAL_BANK') return 'AUTHENTIC NIBSS INTERBANK SETTLEMENT';
-  return 'VERIFIED POLLAR STELLAR SETTLEMENT';
+  return 'VERIFIED LOCAL RECEIPT SETTLEMENT';
 });
 
 const memoSealText = computed(() => {
-  if (props.card?.pollarAnchor?.stellarMemoText) {
-    return `STELLAR_TX: ${props.card.pollarAnchor.stellarTxHash.slice(0, 20)}... | MEMO: ${props.card.pollarAnchor.stellarMemoText} | WALLET: ${props.card.pollarAnchor.merchantPollarWallet.slice(0, 16)}... | GASLESS: SPONSORED`;
+  if (props.card?.receiptAnchor?.memoText) {
+    return `ANCHOR: ${props.card.receiptAnchor.anchorTxId.slice(0, 20)}... | MEMO: ${props.card.receiptAnchor.memoText}`;
   }
   if (props.card?.zcashShieldedAnchor?.memoUtf8) {
     return props.card.zcashShieldedAnchor.memoUtf8;
@@ -236,7 +236,7 @@ const memoSealText = computed(() => {
   if (props.card?.zcashDetails?.memo?.decryptedText) {
     return props.card.zcashDetails.memo.decryptedText;
   }
-  return `PROOF_HASH: ${props.card?.proofHash} | POLLAR_STELLAR_ANCHOR | TESTNET`;
+  return `PROOF_HASH: ${props.card?.proofHash} | LOCAL ANCHOR`;
 });
 
 function formatHumanTime(iso: string) {

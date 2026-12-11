@@ -1,5 +1,5 @@
 import { lookupCbnBank, CBNBankRecord, CBN_BANK_REGISTRY } from '../config/cbnBankCodes.js';
-import { pollarRegistry, PollarAnchorRecord } from './pollarRegistry.js';
+import { receiptRegistry, ReceiptAnchorRecord } from './receiptRegistry.js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import exifr from 'exifr';
 
@@ -75,18 +75,18 @@ export interface LocalBankVerificationOutput {
     geminiAiNotes?: string;
     flags: string[];
   };
-  pollarAnchor: {
+  receiptAnchor: {
     proofHash: string;
-    stellarTxHash: string;
-    stellarLedgerSeq: number;
-    stellarNetwork: 'testnet' | 'public';
+    anchorTxId: string;
+    anchorSeq: number;
+    anchorNetwork: 'testnet' | 'public';
     explorerUrl: string;
-    merchantPollarWallet: string;
+    merchantWallet: string;
     payoutAsset: string;
     payoutAmount: string;
     gaslessSponsored: boolean;
     sponsorFee: string;
-    stellarMemoText: string;
+    memoText: string;
     claimCount: number;
     firstAnchoredIso: string;
     isReplayAttack: boolean;
@@ -693,7 +693,7 @@ export async function verifyAndAnchorLocalBankReceipt(params: {
   }
 
   // 2. Query CBN / NIBSS Inter-Bank Clearing Gateway Database
-  const clearingCheck = pollarRegistry.verifyNibssClearingRecord({
+  const clearingCheck = receiptRegistry.verifyNibssClearingRecord({
     sessionId: nibssResult.rawSessionId,
     senderBank,
     senderName,
@@ -709,7 +709,7 @@ export async function verifyAndAnchorLocalBankReceipt(params: {
   const isGenuine = isNibssValid && isTamperClean && isClearingValid;
 
   // 3. Anchor & Check into Pollar Stellar Registry (Anti-Double-Spend Trap & Gasless Settlement)
-  const anchorResult = await pollarRegistry.checkAndAnchorReceipt({
+  const anchorResult = await receiptRegistry.checkAndAnchorReceipt({
     sessionIdOrTxId: nibssResult.rawSessionId,
     sender: `${senderBank}:${senderName}`,
     receiver: `${receiverBank}:${receiverAccount}`,
@@ -753,7 +753,7 @@ export async function verifyAndAnchorLocalBankReceipt(params: {
     badgeTitle = `DUPLICATE / ALREADY CLAIMED (ATTEMPT #${anchorResult.claimCount})`;
     badgeColor = 'amber';
     allFlags.unshift(
-      `CRITICAL REPLAY INTERCEPTION: Receipt fingerprint already anchored on Stellar ledger #${anchorResult.record.stellarLedgerSeq} at ${anchorResult.firstVerifiedAtIso}. Pollar Escrow locked against double-spending attempt!`
+      `CRITICAL REPLAY INTERCEPTION: Receipt fingerprint already anchored in registry at ${anchorResult.firstVerifiedAtIso}. Replay blocked against double-spending attempt!`
     );
   }
 
@@ -767,7 +767,7 @@ export async function verifyAndAnchorLocalBankReceipt(params: {
       ? `₦${numAmount.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} NGN`
       : '₦0.00 NGN',
     usd: `$${usdEquiv.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`,
-    usdc: `${usdEquiv.toFixed(2)} USDC (Stellar)`
+    usdc: `${usdEquiv.toFixed(2)} USDC`
   };
 
   return {
@@ -789,7 +789,7 @@ export async function verifyAndAnchorLocalBankReceipt(params: {
         type: 'NIBSS Instant Payment (NIP)',
         identifier: nibssResult.rawSessionId,
         timestamp: nibssResult.timestampSegment.parsedHuman,
-        protocol: 'CBN Clearing Gateway + Pollar Gasless Stellar Escrow (@pollar/core)',
+        protocol: 'CBN Clearing Gateway + Local Receipt Anchor',
         verified: isGenuine
       },
       receiver: {
@@ -813,18 +813,18 @@ export async function verifyAndAnchorLocalBankReceipt(params: {
       },
       flags: allFlags
     },
-    pollarAnchor: {
+    receiptAnchor: {
       proofHash: anchorResult.proofHash,
-      stellarTxHash: anchorResult.record.stellarTxHash,
-      stellarLedgerSeq: anchorResult.record.stellarLedgerSeq,
-      stellarNetwork: anchorResult.record.stellarNetwork,
+      anchorTxId: anchorResult.record.anchorTxId,
+      anchorSeq: anchorResult.record.anchorSeq,
+      anchorNetwork: anchorResult.record.anchorNetwork,
       explorerUrl: anchorResult.record.explorerUrl,
-      merchantPollarWallet: anchorResult.record.merchantPollarWallet,
+      merchantWallet: anchorResult.record.merchantWallet,
       payoutAsset: anchorResult.record.payoutAsset,
       payoutAmount: isGenuine ? anchorResult.record.payoutAmount : '0.00',
       gaslessSponsored: anchorResult.record.gaslessSponsored,
       sponsorFee: anchorResult.record.sponsorFee,
-      stellarMemoText: anchorResult.record.stellarMemoText,
+      memoText: anchorResult.record.memoText,
       claimCount: anchorResult.claimCount,
       firstAnchoredIso: anchorResult.firstVerifiedAtIso,
       isReplayAttack: anchorResult.claimCount > 1,

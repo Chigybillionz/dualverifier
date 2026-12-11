@@ -1,6 +1,6 @@
 import assert from 'assert';
 import { authHistoryDatabase } from '../services/authHistoryDatabase.js';
-import { pollarRegistry } from '../services/pollarRegistry.js';
+import { receiptRegistry } from '../services/receiptRegistry.js';
 
 async function runTests() {
   console.log('\n============================================================');
@@ -142,7 +142,7 @@ async function runTests() {
       verificationStatus: j === 1 ? 'SUCCESS' : 'TAMPERED',
       transactionReference: `USER_B_TX_${j}`,
       verificationResult: {
-        rail: 'POLLAR_STELLAR',
+        rail: 'LOCAL_BANK',
         badgeTitle: j === 1 ? 'VERIFIED AUTHENTIC' : 'FORGERY DETECTED',
         badgeColor: j === 1 ? 'emerald' : 'crimson',
         sender: 'User B Wallet',
@@ -295,7 +295,7 @@ async function runTests() {
     verificationStatus: 'SUCCESS',
     transactionReference: 'ROAMING_LAPTOP_TX_02',
     verificationResult: {
-      rail: 'POLLAR_STELLAR',
+      rail: 'LOCAL_BANK',
       badgeTitle: 'VERIFIED AUTHENTIC',
       badgeColor: 'emerald',
       sender: 'Roaming User Laptop',
@@ -433,8 +433,8 @@ async function runTests() {
     }
   });
 
-  // Also simulate anchor in pollarRegistry
-  await pollarRegistry.checkAndAnchorReceipt({
+  // Also simulate anchor in receiptRegistry
+  await receiptRegistry.checkAndAnchorReceipt({
     sessionIdOrTxId: testRef,
     sender: 'Access Bank:Chinedu',
     receiver: 'OPay:Store',
@@ -442,7 +442,7 @@ async function runTests() {
   });
 
   // Verify second check reports DUPLICATE_REPLAY_DETECTED
-  const replayCheck1 = await pollarRegistry.checkAndAnchorReceipt({
+  const replayCheck1 = await receiptRegistry.checkAndAnchorReceipt({
     sessionIdOrTxId: testRef,
     sender: 'Access Bank:Chinedu',
     receiver: 'OPay:Store',
@@ -461,11 +461,11 @@ async function runTests() {
   assert.strictEqual(legitDeleteResult.deletedRecord?.id, testRecord.id);
 
   // Un-anchor the receipt using resetReceiptAnchor
-  const resetRes = pollarRegistry.resetReceiptAnchor(testRef);
+  const resetRes = receiptRegistry.resetReceiptAnchor(testRef);
   assert.strictEqual(resetRes.success, true, 'Resetting receipt anchor must succeed');
 
   // Re-verify the same receipt: must now be NEW_VERIFIED_SETTLEMENT, not replay!
-  const redoCheck = await pollarRegistry.checkAndAnchorReceipt({
+  const redoCheck = await receiptRegistry.checkAndAnchorReceipt({
     sessionIdOrTxId: testRef,
     sender: 'Access Bank:Chinedu',
     receiver: 'OPay:Store',

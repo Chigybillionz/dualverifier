@@ -1,15 +1,15 @@
 <template>
   <div class="space-y-4 sm:space-y-5">
     <!-- 1. Mode Selector: Upload Receipt vs Direct ID -->
-    <div class="flex flex-wrap items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3 gap-2">
-      <div class="inline-flex rounded-xl bg-slate-900 p-0.5 sm:p-1 border border-slate-800 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between border-b border-white/6 pb-2.5 sm:pb-3 gap-2">
+      <div class="inline-flex rounded-xl bg-slate-900 p-0.5 sm:p-1 border border-white/6 shadow-sm">
         <button
           @click="inputMode = 'upload'"
           type="button"
           :class="[
             'px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-mono font-bold rounded-lg transition-all flex items-center space-x-1.5',
             inputMode === 'upload'
-              ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+              ? 'bg-violet-600 text-white shadow-md shadow-violet-500/25'
               : 'text-slate-400 hover:text-white'
           ]"
         >
@@ -25,7 +25,7 @@
           :class="[
             'px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-mono font-bold rounded-lg transition-all flex items-center space-x-1.5',
             inputMode === 'session'
-              ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+              ? 'bg-violet-600 text-white shadow-md shadow-violet-500/25'
               : 'text-slate-400 hover:text-white'
           ]"
         >
@@ -41,9 +41,9 @@
         @click="isKeyModalOpen = true"
         type="button"
         class="inline-flex items-center space-x-1 text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 rounded-xl border transition-all font-mono shrink-0"
-        :class="hasCustomApiKey ? 'bg-blue-950/60 border-blue-600/50 text-blue-300' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'"
+        :class="hasCustomApiKey ? 'bg-violet-950/60 border-violet-600/50 text-violet-300' : 'bg-slate-900 border-white/6 text-slate-400 hover:text-slate-200'"
       >
-        <span class="w-1.5 h-1.5 rounded-full" :class="hasCustomApiKey ? 'bg-blue-400 animate-pulse' : 'bg-slate-500'"></span>
+        <span class="w-1.5 h-1.5 rounded-full" :class="hasCustomApiKey ? 'bg-violet-400 animate-pulse' : 'bg-slate-500'"></span>
         <span>{{ hasCustomApiKey ? 'Vision Active' : 'Vision AI' }}</span>
       </button>
     </div>
@@ -59,8 +59,8 @@
         :class="[
           'relative border-2 border-dashed rounded-2xl p-5 sm:p-8 text-center transition-all cursor-pointer group',
           isDragging
-            ? 'border-blue-500 bg-blue-950/20 shadow-lg shadow-blue-500/20'
-            : 'border-slate-800 hover:border-blue-500/50 bg-slate-900/40 hover:bg-slate-900/80'
+            ? 'border-violet-500 bg-violet-950/20 shadow-lg shadow-violet-500/20'
+            : 'border-white/6 hover:border-violet-500/50 bg-slate-900/40 hover:bg-slate-900/80'
         ]"
         @click="triggerFileInput"
       >
@@ -73,14 +73,14 @@
         />
 
         <div class="flex flex-col items-center space-y-2 sm:space-y-3">
-          <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-all">
+          <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-violet-600/10 border border-violet-500/30 flex items-center justify-center text-violet-400 group-hover:scale-105 transition-all">
             <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
           </div>
           <div class="space-y-1">
             <p class="text-xs sm:text-sm font-semibold text-slate-100">
-              Drop bank receipt screenshot or <span class="text-blue-400 underline">browse</span>
+              Drop bank receipt screenshot or <span class="text-violet-400 underline">browse</span>
             </p>
             <p class="text-[11px] text-slate-400">
               Supports OPay, Moniepoint, PalmPay, GTBank, Zenith, Access (PNG, JPG)
@@ -90,16 +90,16 @@
       </div>
 
       <!-- Scanning Progress -->
-      <div v-if="isScanning" class="p-5 rounded-2xl bg-slate-900 border border-blue-500/30 text-center space-y-3">
+      <div v-if="isScanning" class="p-5 rounded-2xl bg-slate-900 border border-violet-500/30 text-center space-y-3">
         <div class="flex items-center justify-center space-x-3">
-          <svg class="animate-spin h-5 w-5 text-blue-400" fill="none" viewBox="0 0 24 24">
+          <svg class="animate-spin h-5 w-5 text-violet-400" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
           <span class="text-xs font-semibold text-slate-200">{{ scanStepText }}</span>
         </div>
         <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden max-w-xs mx-auto">
-          <div class="bg-blue-500 h-1.5 transition-all duration-300" :style="{ width: `${scanPercent}%` }"></div>
+          <div class="bg-violet-500 h-1.5 transition-all duration-300" :style="{ width: `${scanPercent}%` }"></div>
         </div>
       </div>
 
@@ -120,15 +120,15 @@
       </div>
 
       <!-- Scanned Receipt Summary Card (Clean, Minimalist HCI Layout) -->
-      <div v-if="selectedFile && !isScanning" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 space-y-4 shadow-lg">
+      <div v-if="selectedFile && !isScanning" class="rounded-2xl bg-slate-900/90 border border-white/6 p-5 space-y-4 shadow-lg">
         <!-- Thumbnail & File Info Header -->
-        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 pb-3 border-b border-white/6/80">
           <!-- Left: Thumbnail & Document Meta -->
           <div class="flex items-center gap-3 min-w-0 flex-1">
             <div
               v-if="previewUrl"
               @click="showFullImage = true"
-              class="w-11 h-11 rounded-xl border border-slate-700/80 bg-slate-800/80 overflow-hidden cursor-pointer hover:border-blue-400 hover:scale-105 transition-all flex items-center justify-center shrink-0 group relative shadow-inner"
+              class="w-11 h-11 rounded-xl border border-white/10/80 bg-slate-800/80 overflow-hidden cursor-pointer hover:border-violet-400 hover:scale-105 transition-all flex items-center justify-center shrink-0 group relative shadow-inner"
               title="Click to view full image"
             >
               <img :src="previewUrl" alt="Receipt Preview" class="w-full h-full object-cover" />
@@ -154,9 +154,9 @@
               @click="reScanReceipt"
               type="button"
               title="Re-scan document with OCR"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-750 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-medium transition-all shadow-sm active:scale-95"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-750 text-slate-300 hover:text-white border border-white/10/80 text-xs font-medium transition-all shadow-sm active:scale-95"
             >
-              <RotateCw class="w-3.5 h-3.5 text-blue-400" />
+              <RotateCw class="w-3.5 h-3.5 text-violet-400" />
               <span>Re-Scan</span>
             </button>
             <button
@@ -173,23 +173,23 @@
 
         <!-- Clean Extracted Overview (Gestalt Proximity & Direct Manipulation) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500/50 transition-all">
+          <div class="p-3 rounded-xl bg-slate-950 border border-white/6/80 focus-within:border-violet-500 focus-within:ring-1 focus-within:ring-violet-500/50 transition-all">
             <div class="flex items-center justify-between">
               <span class="text-[10px] text-slate-500 block uppercase font-mono">Amount (₦)</span>
-              <span class="text-[9px] text-blue-400 font-mono">Editable ✏️</span>
+              <span class="text-[9px] text-violet-400 font-mono">Editable ✏️</span>
             </div>
             <div class="flex items-center mt-1">
               <span class="text-base font-extrabold text-white mr-1 font-mono">₦</span>
               <input
                 v-model.number="extractedData.amount"
                 type="number"
-                class="bg-transparent text-base font-extrabold text-white w-full outline-none font-mono focus:text-blue-300"
+                class="bg-transparent text-base font-extrabold text-white w-full outline-none font-mono focus:text-violet-300"
                 placeholder="0"
               />
             </div>
           </div>
 
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80 focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500/50 transition-all">
+          <div class="p-3 rounded-xl bg-slate-950 border border-white/6/80 focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500/50 transition-all">
             <div class="flex items-center justify-between">
               <span class="text-[10px] text-slate-500 block uppercase font-mono">Reference / Session ID</span>
               <span class="text-[9px] text-emerald-400 font-mono">Editable ✏️</span>
@@ -202,13 +202,13 @@
             />
           </div>
 
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80">
+          <div class="p-3 rounded-xl bg-slate-950 border border-white/6/80">
             <span class="text-[10px] text-slate-500 block uppercase font-mono">Sender</span>
             <span class="text-xs font-medium text-slate-200 truncate block">{{ extractedData.senderName || 'Account Holder' }}</span>
             <span class="text-[10px] text-slate-400 truncate block">{{ extractedData.senderBank }}</span>
           </div>
 
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80">
+          <div class="p-3 rounded-xl bg-slate-950 border border-white/6/80">
             <span class="text-[10px] text-slate-500 block uppercase font-mono">Beneficiary</span>
             <span class="text-xs font-medium text-slate-200 truncate block">{{ extractedData.receiverName || 'Recipient' }}</span>
             <span class="text-[10px] text-slate-400 truncate block">{{ extractedData.receiverBank }}</span>
@@ -220,18 +220,18 @@
           <button
             @click="showEditFields = !showEditFields"
             type="button"
-            class="text-xs text-blue-400 hover:text-blue-300 font-mono flex items-center gap-1 transition-colors"
+            class="text-xs text-violet-400 hover:text-violet-300 font-mono flex items-center gap-1 transition-colors"
           >
             <span>{{ showEditFields ? '▲ Hide manual field adjustments' : '✏️ Edit details or manual overrides' }}</span>
           </button>
 
-          <div v-if="showEditFields" class="mt-3 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-3 text-xs">
+          <div v-if="showEditFields" class="mt-3 p-3.5 rounded-xl bg-slate-950 border border-white/6 space-y-3 text-xs">
             <div>
               <label class="text-[10px] text-slate-400 block mb-1 font-mono">Session ID / Reference Number</label>
               <input
                 v-model="extractedData.sessionId"
                 type="text"
-                class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white font-mono text-xs outline-none focus:border-blue-500"
+                class="w-full bg-slate-900 border border-white/6 rounded-lg px-3 py-2 text-white font-mono text-xs outline-none focus:border-violet-500"
               />
             </div>
 
@@ -240,7 +240,7 @@
                 <label class="text-[10px] text-slate-400 block mb-1 font-mono">Sender Bank</label>
                 <select
                   v-model="extractedData.senderBank"
-                  class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white text-xs outline-none focus:border-blue-500"
+                  class="w-full bg-slate-900 border border-white/6 rounded-lg px-3 py-2 text-white text-xs outline-none focus:border-violet-500"
                 >
                   <option v-for="b in NIGERIAN_BANKS" :key="b" :value="b">{{ b }}</option>
                 </select>
@@ -251,7 +251,7 @@
                 <input
                   v-model.number="extractedData.amount"
                   type="number"
-                  class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white font-mono text-xs outline-none focus:border-blue-500"
+                  class="w-full bg-slate-900 border border-white/6 rounded-lg px-3 py-2 text-white font-mono text-xs outline-none focus:border-violet-500"
                 />
               </div>
             </div>
@@ -270,7 +270,7 @@
           v-model="manualSessionId"
           type="text"
           placeholder="e.g. 000013260315143022100004998231 or 261106010100277826159866"
-          class="w-full bg-slate-900 border border-slate-800 focus:border-blue-500 rounded-xl px-4 py-3.5 text-white font-mono text-xs outline-none"
+          class="w-full bg-slate-900 border border-white/6 focus:border-violet-500 rounded-xl px-4 py-3.5 text-white font-mono text-xs outline-none"
         />
       </div>
 
@@ -279,7 +279,7 @@
           <label class="block text-xs text-slate-400 mb-1">Sender Bank</label>
           <select
             v-model="manualSenderBank"
-            class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-white text-xs outline-none focus:border-blue-500"
+            class="w-full bg-slate-900 border border-white/6 rounded-xl px-3 py-2.5 text-white text-xs outline-none focus:border-violet-500"
           >
             <option v-for="b in NIGERIAN_BANKS" :key="b" :value="b">{{ b }}</option>
           </select>
@@ -290,7 +290,7 @@
           <input
             v-model.number="manualAmount"
             type="number"
-            class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-white font-mono text-xs outline-none focus:border-blue-500"
+            class="w-full bg-slate-900 border border-white/6 rounded-xl px-3 py-2.5 text-white font-mono text-xs outline-none focus:border-violet-500"
           />
         </div>
       </div>
@@ -314,7 +314,7 @@
         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
       </svg>
       <span v-else>
-        {{ isLoading ? 'Verifying Cryptography & Releasing Escrow...' : 'Verify Receipt & Release Pollar Escrow' }}
+        {{ isLoading ? 'Verifying Cryptography...' : 'Verify Receipt' }}
       </span>
     </button>
 
@@ -324,8 +324,8 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
       @click.self="isKeyModalOpen = false"
     >
-      <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-2xl">
-        <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+      <div class="w-full max-w-md bg-slate-900 border border-white/6 rounded-2xl p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between pb-2 border-b border-white/6">
           <h3 class="font-bold text-white text-sm">Google Gemini Vision OCR (Optional)</h3>
           <button @click="isKeyModalOpen = false" class="text-slate-400 hover:text-white">✕</button>
         </div>
@@ -336,11 +336,11 @@
           v-model="inputApiKey"
           type="password"
           placeholder="AIzaSy..."
-          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none focus:border-blue-500"
+          class="w-full bg-slate-950 border border-white/6 rounded-xl px-3 py-2 text-white font-mono text-xs outline-none focus:border-violet-500"
         />
         <div class="flex justify-end space-x-2 pt-2">
           <button @click="isKeyModalOpen = false" class="px-3 py-1.5 text-xs text-slate-400 hover:text-white">Cancel</button>
-          <button @click="saveApiKey" class="px-4 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl">Save Key</button>
+          <button @click="saveApiKey" class="px-4 py-2 text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white rounded-xl">Save Key</button>
         </div>
       </div>
     </div>
@@ -351,10 +351,10 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md"
       @click.self="showFullImage = false"
     >
-      <div class="relative max-w-2xl max-h-[90vh] bg-slate-900 border border-slate-800 rounded-2xl p-2 shadow-2xl flex flex-col items-center">
+      <div class="relative max-w-2xl max-h-[90vh] bg-slate-900 border border-white/6 rounded-2xl p-2 shadow-2xl flex flex-col items-center">
         <button
           @click="showFullImage = false"
-          class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-slate-950/80 text-white flex items-center justify-center border border-slate-700"
+          class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-slate-950/80 text-white flex items-center justify-center border border-white/10"
         >
           ✕
         </button>

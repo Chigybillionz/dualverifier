@@ -4,9 +4,7 @@ import dotenv from 'dotenv';
 import multer from 'multer';
 import { verifyAndAnchorLocalBankReceipt, extractReceiptFromImage } from './services/nibssVerifier.js';
 import { analyzeImageTampering } from './services/tamperForensics.js';
-import { pollarVerifier } from './services/pollarVerifier.js';
-import { pollarRegistry } from './services/pollarRegistry.js';
-import { zcashVerifier } from './services/zcashVerifier.js';
+import { receiptRegistry } from './services/receiptRegistry.js';
 import { zcashMemoRegistry } from './services/zcashMemoRegistry.js';
 import { getAllCbnBanks, lookupCbnBank } from './config/cbnBankCodes.js';
 import { MOCK_DEMO_PRESETS } from './data/mockDemoPresets.js';
@@ -34,9 +32,8 @@ app.use('/api', authHistoryRoutes);
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'online',
-    protocol: 'DualVerifier Pollar Gasless Engine v3.0',
-    track: 'Intelligence: AI & Web3 Without Borders (BlockchainUNN Hackathon)',
-    web3Rail: 'Pollar SDK (@pollar/core) + Stellar Testnet Paymaster',
+    protocol: 'ReceiptVerifier Local Engine v1.0',
+    track: 'Local Business Receipt Verification',
     geminiConfigured: !!(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY'),
     timestamp: new Date().toISOString()
   });
@@ -182,150 +179,6 @@ app.post('/api/verify/local', upload.single('receipt'), async (req, res) => {
   }
 });
 
-// 2. Rail 2: Pollar Stellar Gasless Verifier & Escrow
-app.post('/api/verify/pollar', async (req, res) => {
-  try {
-    const { txid, walletAddress, sessionId } = req.body;
-    const blueCard = await pollarVerifier.verifyPollarTransaction({
-      txHash: txid,
-      walletAddress,
-      sessionId
-    });
-
-    // Record in authenticated user's private history if logged in
-    let historyRecord = null;
-    if (req.user) {
-      let vStatus: 'SUCCESS' | 'FAILED' | 'DUPLICATE' | 'TAMPERED' = 'SUCCESS';
-      if (blueCard.status === 'DUPLICATE') {
-        vStatus = 'DUPLICATE';
-      } else if (blueCard.status === 'TAMPERED') {
-        vStatus = 'TAMPERED';
-      } else if (blueCard.status !== 'VERIFIED') {
-        vStatus = 'FAILED';
-      }
-
-      historyRecord = authHistoryDatabase.recordAuthentication({
-        userId: req.user.userId,
-        did: req.user.did,
-        sessionId: req.user.sessionId,
-        deviceId: req.user.deviceId,
-        deviceName: req.user.deviceName,
-        deviceType: req.user.deviceType,
-        authenticationMethod: 'DID_POLLAR_WEB3',
-        verificationStatus: vStatus,
-        transactionReference: txid || sessionId || blueCard.proofHash,
-        verificationResult: {
-          rail: 'POLLAR_STELLAR',
-          badgeTitle: blueCard.badgeTitle,
-          badgeColor: blueCard.badgeColor || 'emerald',
-          sender: blueCard.routingPipeline?.sender?.identifier || walletAddress || 'Stellar Signer',
-          receiver: blueCard.routingPipeline?.receiver?.identifier || 'Merchant Settlement',
-          amount: blueCard.routingPipeline?.receiver?.amountFormatted || 'USDC Settlement',
-          currency: 'USDC',
-          proofHash: blueCard.proofHash,
-          stellarTxHash: txid,
-          flags: blueCard.forensics?.flags || []
-        },
-        ipAddress: (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress,
-        userAgent: req.headers['user-agent'],
-        isDeveloperLog: req.user.role === 'developer'
-      });
-    }
-
-    res.status(200).json({ success: true, blueCard, historyRecord });
-  } catch (err: any) {
-    console.error('[API /verify/pollar] Error:', err);
-    res.status(500).json({ success: false, error: err.message || 'Pollar verification error' });
-  }
-});
-
-// 2b. Rail 2 Legacy Fallback (Zcash)
-app.post('/api/verify/zcash', async (req, res) => {
-  try {
-    const { txid, unifiedAddress, viewingKey, walletAddress, sessionId } = req.body;
-
-    // If txid looks like a stellar hash or pollar verification is called:
-    if (walletAddress || (txid && !txid.startsWith('u1') && !viewingKey)) {
-      const blueCard = await pollarVerifier.verifyPollarTransaction({
-        txHash: txid,
-        walletAddress,
-        sessionId
-      });
-      res.status(200).json({ success: true, blueCard });
-      return;
-    }
-
-    const trace = await zcashVerifier.verifyZcashTransaction({
-      txid,
-      unifiedAddress,
-      viewingKey
-    });
-
-    // Format into standardized Blue Card
-    const hasViewingKey = trace.selectiveDisclosure.viewingKeyProvided;
-    const isShielded = trace.poolTransit.isFullyShielded;
-
-    let badgeTitle = 'SHIELDED VERIFIED (SELECTIVE DISCLOSURE)';
-    let badgeColor: 'emerald' | 'amber' | 'crimson' | 'blue' = 'blue';
-
-    if (!isShielded) {
-      badgeTitle = 'TRANSPARENT TRANSACTION VERIFIED';
-      badgeColor = 'blue';
-    } else if (!hasViewingKey) {
-      badgeTitle = 'SHIELDED NOTE CONFIRMED (ZERO-KNOWLEDGE)';
-      badgeColor = 'amber';
-    }
-
-    const blueCard = {
-      rail: 'ZCASH',
-      status: 'VERIFIED',
-      badgeTitle,
-      badgeColor,
-      timestamp: trace.blockTimestamp,
-      proofHash: trace.txid,
-      routingPipeline: {
-        sender: {
-          title: 'Sender Pool (From)',
-          identifier: isShielded ? 'Shielded Pool (Halo 2 ZK)' : trace.sender.addressOrPool,
-          institution: isShielded ? 'Zcash Ironwood (NU6.3) / Orchard' : 'Transparent (t-addr)',
-          bankLogoColor: '#3b82f6',
-          verified: true
-        },
-        rail: {
-          type: `Zcash ${trace.poolTransit.classification}`,
-          identifier: trace.txid,
-          timestamp: new Date(trace.blockTimestamp).toLocaleString(),
-          protocol: `Zcash Mainnet • Block #${trace.blockHeight}`,
-          verified: true
-        },
-        receiver: {
-          title: 'Recipient (To)',
-          identifier: trace.receiver.unifiedAddress
-            ? `${trace.receiver.unifiedAddress.slice(0, 10)}...${trace.receiver.unifiedAddress.slice(-8)}`
-            : trace.receiver.addressOrPool,
-          institution: 'Unified Address (ZIP-316)',
-          amountFormatted: trace.amount.displayAmountZec,
-          currency: 'ZEC',
-          multiCurrency: trace.amount.multiCurrency,
-          verified: true
-        }
-      },
-      zcashDetails: trace,
-      forensics: {
-        geminiAiNotes: trace.selectiveDisclosure.disclosureStatement,
-        flags: isShielded && !hasViewingKey
-          ? ['Zero-Knowledge Protected: Note amount and 512-byte memo are shielded. Supply a Unified Viewing Key (uview1...) to selectively decrypt.']
-          : []
-      }
-    };
-
-    res.status(200).json({ success: true, blueCard, trace });
-  } catch (err: any) {
-    console.error('[API /verify/zcash] Error:', err);
-    res.status(500).json({ success: false, error: err.message || 'Zcash verification error' });
-  }
-});
-
 // 3. AI Receipt Document Classifier (runs BEFORE full OCR/verification)
 // Determines if a file is a payment receipt, blockchain tx, or unrelated document.
 app.post('/api/classify/receipt', upload.single('receipt'), async (req, res) => {
@@ -405,7 +258,7 @@ app.get('/api/history', (req, res) => {
       amount: r.verificationResult.amount,
       currency: r.verificationResult.currency,
       memoHash: r.verificationResult.proofHash,
-      stellarTxHash: r.verificationResult.stellarTxHash,
+      anchorTxId: r.verificationResult.anchorTxId,
       status: r.verificationStatus,
       badgeTitle: r.verificationResult.badgeTitle,
       transactionReference: r.transactionReference,
@@ -435,9 +288,13 @@ app.get('/api/cbn/banks', (_req, res) => {
   res.json({ success: true, banks: getAllCbnBanks() });
 });
 
-// Pollar Stellar Escrow Records
-app.get('/api/pollar/escrows', (_req, res) => {
-  res.json({ success: true, records: pollarRegistry.getAllRecords() });
+// Receipt Anchor Registry (Anti-Replay Ledger)
+app.get('/api/receipts/anchors', (_req, res) => {
+  res.json({ success: true, records: receiptRegistry.getAllRecords() });
+});
+// Backwards-compatible alias
+app.get('/api/zcash/memos', (_req, res) => {
+  res.json({ success: true, records: receiptRegistry.getAllRecords() });
 });
 
 // Explicit Receipt Replay Reset Endpoint (Allows users to re-verify transactions)
@@ -450,7 +307,7 @@ app.post('/api/verify/reset-receipt', (req, res) => {
       return;
     }
 
-    const resetResult = pollarRegistry.resetReceiptAnchor(target);
+    const resetResult = receiptRegistry.resetReceiptAnchor(target);
     zcashMemoRegistry.resetProof(target);
 
     res.status(200).json({
@@ -465,20 +322,6 @@ app.post('/api/verify/reset-receipt', (req, res) => {
   }
 });
 
-// Pollar Anchor Reset by Identifier (Session ID / Hash / TxID)
-app.post('/api/pollar/reset/:identifier', (req, res) => {
-  try {
-    const identifier = req.params.identifier;
-    const resetResult = pollarRegistry.resetReceiptAnchor(identifier);
-    res.status(200).json({
-      success: true,
-      message: `Reset anchor for ${identifier}`,
-      clearedCount: resetResult.clearedCount
-    });
-  } catch (err: any) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
 
 // Legacy Zcash Memos Endpoint
 app.get('/api/zcash/memos', (_req, res) => {
@@ -490,7 +333,7 @@ app.post('/api/zcash/reset/:proofHash', (req, res) => {
   try {
     const hash = req.params.proofHash;
     zcashMemoRegistry.resetProof(hash);
-    pollarRegistry.resetReceiptAnchor(hash);
+    receiptRegistry.resetReceiptAnchor(hash);
     res.status(200).json({ success: true, message: `Proof ${hash} reset successfully` });
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
@@ -500,10 +343,9 @@ app.post('/api/zcash/reset/:proofHash', (req, res) => {
 app.listen(PORT, () => {
   console.log(`
 ===========================================================
-  ⚡ DualVerifier Pollar Gasless & NIBSS Engine Active
+  ⚡ ReceiptVerifier Local Engine Active
   📍 Port: http://localhost:${PORT}
-  🏦 Rail 1: Local Bank (NIBSS + Pollar Gasless Escrow): POST /api/verify/local
-  ⚡ Rail 2: Pollar Stellar Explorer (0 XLM Gas):        POST /api/verify/pollar
+  🏦 Local Bank Receipt Verifier: POST /api/verify/local
   📝 Presets: GET /api/presets
 ===========================================================
   `);

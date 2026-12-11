@@ -18,8 +18,8 @@ async function runComprehensiveTest() {
     amount: 15000,
     currency: 'NGN'
   });
-  console.log('  Status:', res1.status, '| Badge:', res1.badgeTitle, '| Escrow:', res1.pollarAnchor.escrowStatus);
-  if (res1.status !== 'VERIFIED' || res1.pollarAnchor.escrowStatus !== 'ESCROW_RELEASED') {
+  console.log('  Status:', res1.status, '| Badge:', res1.badgeTitle, '| Escrow:', res1.receiptAnchor.escrowStatus);
+  if (res1.status !== 'VERIFIED' || res1.receiptAnchor.escrowStatus !== 'ESCROW_RELEASED') {
     throw new Error('Test 1 failed: Real receipt was not verified authentic!');
   }
   console.log('  ✓ Verified Authentic & Escrow Released');
@@ -35,7 +35,7 @@ async function runComprehensiveTest() {
     amount: 15000,
     currency: 'NGN'
   });
-  console.log('  Status:', res2.status, '| Badge:', res2.badgeTitle, '| Claims:', res2.pollarAnchor.claimCount);
+  console.log('  Status:', res2.status, '| Badge:', res2.badgeTitle, '| Claims:', res2.receiptAnchor.claimCount);
   if (res2.status !== 'DUPLICATE') {
     throw new Error('Test 2 failed: Duplicate replay was not caught!');
   }

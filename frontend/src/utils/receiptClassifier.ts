@@ -197,8 +197,6 @@ const NOT_RECEIPT_SIGNALS: string[] = [
 
 /** Blockchain / Web3 keywords */
 const BLOCKCHAIN_KEYWORDS: string[] = [
-  'stellar',
-  'pollar',
   'zcash',
   'zec',
   'usdc',

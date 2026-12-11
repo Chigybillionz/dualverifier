@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#090D1A] text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white antialiased">
+  <div class="min-h-screen bg-obsidian-900 text-slate-100 flex flex-col font-sans selection:bg-violet-600 selection:text-white antialiased">
     <!-- 1. Top Navigation Bar with DualVerifier + Pollar Brand & Integrated Rail Selector -->
     <NavbarLogo
       :activeRail="activeRail"
@@ -20,18 +20,18 @@
     />
 
     <!-- 3. Main Workspace Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-12 space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-28 md:pb-12 space-y-6">
       
       <!-- 3-Step Guided Workflow Pipeline (Horizontally scrollable on mobile without overflow) -->
-      <div id="verifier-section" class="py-2 border-b border-white/10">
+      <div id="verifier-section" class="py-2 border-b border-white/6">
         <div class="flex items-center justify-start md:justify-center gap-3 overflow-x-auto no-scrollbar px-4 py-3 text-xs font-mono select-none">
-          <div class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 shrink-0">
-            <span class="w-4 h-4 rounded-full bg-blue-500/20 text-blue-400 text-[10px] flex items-center justify-center font-bold">1</span>
+          <div class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/6 text-slate-300 shrink-0">
+            <span class="w-4 h-4 rounded-full bg-violet-500/20 text-violet-400 text-[10px] flex items-center justify-center font-bold">1</span>
             <span>Provide Receipt / Ref ID</span>
           </div>
           <span class="text-slate-600 shrink-0">➔</span>
-          <div class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 shrink-0">
-            <span class="w-4 h-4 rounded-full bg-blue-500/20 text-blue-400 text-[10px] flex items-center justify-center font-bold">2</span>
+          <div class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/6 text-slate-300 shrink-0">
+            <span class="w-4 h-4 rounded-full bg-violet-500/20 text-violet-400 text-[10px] flex items-center justify-center font-bold">2</span>
             <span>AI Forensics & NIBSS Match</span>
           </div>
           <span class="text-slate-600 shrink-0">➔</span>
@@ -47,21 +47,21 @@
         
         <!-- LEFT COLUMN: Verifier Input Command Center (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
-          <div class="bg-[#0F1624] border border-white/10 rounded-3xl p-4 sm:p-6 shadow-xl relative overflow-hidden">
+          <div class="bg-surface-1 border border-white/6 rounded-3xl p-4 sm:p-6 shadow-xl relative overflow-hidden">
             <!-- Accent Top Line in Emerald / Blue -->
             <div
               class="absolute top-0 left-0 right-0 h-1 transition-all duration-300"
-              :class="activeRail === 'LOCAL_BANK' ? 'bg-gradient-to-r from-blue-500 to-emerald-400' : 'bg-gradient-to-r from-blue-500 via-indigo-400 to-cyan-400'"
+              :class="activeRail === 'LOCAL_BANK' ? 'bg-gradient-to-r from-violet-500 to-emerald-400' : 'bg-gradient-to-r from-violet-500 via-indigo-400 to-cyan-400'"
             ></div>
 
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center space-x-2">
                 <span
                   class="w-2.5 h-2.5 rounded-full animate-pulse"
-                  :class="activeRail === 'LOCAL_BANK' ? 'bg-emerald-400' : 'bg-blue-400'"
+                  :class="activeRail === 'LOCAL_BANK' ? 'bg-emerald-400' : 'bg-violet-400'"
                 ></span>
                 <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-white">
-                  {{ activeRail === 'LOCAL_BANK' ? 'Bank Receipt Verifier (NIBSS)' : 'Pollar Stellar Web3 Explorer' }}
+                  Bank Receipt Verifier (NIBSS)
                 </h3>
               </div>
 
@@ -69,7 +69,7 @@
               <button
                 v-if="activeRail === 'LOCAL_BANK' && currentPresetVisual"
                 @click="isReceiptModalOpen = true"
-                class="text-xs text-blue-400 hover:text-blue-300 font-mono flex items-center gap-1 transition-colors"
+                class="text-xs text-violet-400 hover:text-violet-300 font-mono flex items-center gap-1 transition-colors"
                 title="View original receipt image"
               >
                 <span>View Receipt</span>
@@ -89,28 +89,6 @@
               @reset-verification="activeBlueCard = null"
             />
 
-            <!-- Rail 2 Component -->
-            <PollarChainVerifier
-              v-else
-              ref="pollarVerifierRef"
-              :isLoading="isLoading"
-              @verify="handleVerifyPollar"
-            />
-          </div>
-
-          <!-- Pollar Gasless Protocol Explainer Card -->
-          <div id="privacy-protocol" class="p-4 rounded-2xl bg-[#0F1624] border border-white/10 text-xs space-y-2">
-            <div class="font-bold text-slate-200 flex items-center justify-between font-mono">
-              <span class="text-blue-400 flex items-center gap-1.5">
-                <span>🛡️ Pollar Smart Escrow</span>
-              </span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
-                0 XLM Gas • Stellar Testnet
-              </span>
-            </div>
-            <p class="text-slate-400 leading-relaxed text-[11px]">
-              Every verified Nigerian banking transfer anchors a cryptographic proof onto Stellar via <strong class="text-slate-200">Pollar (@pollar/core)</strong>. Pollar's paymaster sponsors 100% of user network fees, allowing merchants to settle in USDC with zero XLM and zero seed phrases.
-            </p>
           </div>
         </div>
 
@@ -127,9 +105,9 @@
           <!-- Empty State / Standby Screen (Nielsen #1: Visibility of System Status) -->
           <div
             v-else
-            class="rounded-3xl border border-white/10 bg-[#0F1624] p-6 sm:p-12 text-center flex flex-col items-center justify-center space-y-4 shadow-xl"
+            class="rounded-3xl border border-white/6 bg-surface-1 p-6 sm:p-12 text-center flex flex-col items-center justify-center space-y-4 shadow-xl"
           >
-            <div class="w-14 h-14 rounded-3xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-inner">
+            <div class="w-14 h-14 rounded-3xl bg-violet-600/10 border border-violet-500/30 flex items-center justify-center text-violet-400 shadow-inner">
               <svg class="w-7 h-7 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
@@ -171,12 +149,12 @@
       />
 
       <!-- MODULE 4: LIVE ON-CHAIN CLAIMS LEDGER (PUBLIC BLOCKCHAIN ANCHORS) -->
-      <section id="audit-ledger" class="pt-2 sm:pt-4 border-t border-slate-800/80">
-        <details class="group rounded-3xl bg-[#0E1424] border border-slate-800 p-4">
+      <section id="audit-ledger" class="pt-2 sm:pt-4 border-t border-white/6/80">
+        <details class="group rounded-3xl bg-surface-1 border border-white/6 p-4">
           <summary class="cursor-pointer font-bold text-xs uppercase tracking-wider text-slate-300 hover:text-white flex items-center justify-between list-none select-none">
             <span class="flex items-center gap-2">
               <span>📜 Live Verification Claims Ledger</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-950 text-violet-300 border border-violet-800">
                 {{ auditHistoryItems.length }}
               </span>
             </span>
@@ -193,19 +171,15 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-[#060912] py-6 text-xs text-slate-500 mt-8">
+    <footer class="border-t border-white/6 bg-obsidian-950 py-6 text-xs text-slate-500 mt-8">
       <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div class="flex items-center space-x-2">
-          <span>DualVerifier • Built for BlockchainUNN Hackathon</span>
-          <span>•</span>
-          <span class="text-blue-400">Intelligence: AI & Web3 Without Borders</span>
+          <span>ReceiptVerifier • Local Business Receipt Verification</span>
         </div>
         <div class="flex items-center space-x-4 font-mono text-[11px]">
-          <span>Pollar SDK (@pollar/core)</span>
-          <span>•</span>
-          <span>Stellar Testnet</span>
-          <span>•</span>
           <span>Gemini Vision</span>
+          <span>•</span>
+          <span>NIBSS Clearing</span>
         </div>
       </div>
     </footer>
@@ -235,26 +209,26 @@
     <div v-if="isLedgerOpen" class="fixed inset-0 z-50 overflow-hidden">
       <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="isLedgerOpen = false"></div>
       <div class="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
-        <div class="w-screen max-w-md bg-[#0E1424] border-l border-slate-800 p-5 sm:p-6 flex flex-col shadow-2xl space-y-4 sm:space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-3 sm:pb-4">
+        <div class="w-screen max-w-md bg-surface-1 border-l border-white/6 p-5 sm:p-6 flex flex-col shadow-2xl space-y-4 sm:space-y-5">
+          <div class="flex items-center justify-between border-b border-white/6 pb-3 sm:pb-4">
             <div class="flex items-center space-x-2.5">
-              <div class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+              <div class="w-8 h-8 rounded-xl bg-violet-500/20 text-violet-400 flex items-center justify-center font-bold">
                 🛡️
               </div>
               <div>
-                <h3 class="text-sm font-bold text-white">Pollar Stellar Claims Ledger</h3>
-                <p class="text-[11px] text-slate-400 font-mono">Decentralized Gasless Escrows & Anti-Double-Spend Registry</p>
+                <h3 class="text-sm font-bold text-white">Receipt Anchor Ledger</h3>
+                <p class="text-[11px] text-slate-400 font-mono">Anti-Replay Registry for Verified Receipts</p>
               </div>
             </div>
             <button @click="isLedgerOpen = false" class="text-slate-400 hover:text-white p-1">✕</button>
           </div>
 
           <div class="grid grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800">
+            <div class="p-3 rounded-2xl bg-slate-900 border border-white/6">
               <span class="text-slate-400 block text-[10px] uppercase font-mono">Anchored Escrows</span>
-              <span class="text-xl font-bold text-blue-400 font-mono">{{ shieldedMemos.length }}</span>
+              <span class="text-xl font-bold text-violet-400 font-mono">{{ shieldedMemos.length }}</span>
             </div>
-            <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800">
+            <div class="p-3 rounded-2xl bg-slate-900 border border-white/6">
               <span class="text-slate-400 block text-[10px] uppercase font-mono">Replays Blocked</span>
               <span class="text-xl font-bold text-amber-400 font-mono">{{ totalReplaysBlocked }}</span>
             </div>
@@ -267,11 +241,11 @@
             <div
               v-for="(rec, idx) in shieldedMemos"
               :key="idx"
-              class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-xs space-y-2"
+              class="p-3.5 rounded-2xl bg-slate-900 border border-white/6 text-xs space-y-2"
             >
               <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-950 text-blue-300 border border-blue-800">
-                  Ledger #{{ rec.stellarLedgerSeq || rec.zcashBlockHeight }} • {{ rec.stellarNetwork || rec.zcashPool || 'Stellar Testnet' }}
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-950 text-violet-300 border border-violet-800">
+                  Anchor #{{ rec.anchorSeq || rec.zcashBlockHeight }}
                 </span>
                 <span
                   class="text-[10px] font-mono px-2 py-0.5 rounded"
@@ -282,13 +256,11 @@
               </div>
               <p class="font-mono text-slate-200 text-xs font-semibold truncate">{{ rec.sender }} ➔ {{ rec.receiver }}</p>
               <p class="font-mono text-emerald-400 font-bold text-xs">₦{{ Number(rec.amount).toLocaleString() }}</p>
-              <div class="p-2 rounded bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-400 break-words">
-                {{ rec.stellarMemoText || rec.memoUtf8 || rec.proofHash }}
+              <div class="p-2 rounded bg-slate-950 border border-white/6 font-mono text-[11px] text-slate-400 break-words">
+                {{ rec.memoText || rec.memoUtf8 || rec.proofHash }}
               </div>
-              <div class="flex items-center justify-between pt-1 border-t border-slate-800 text-[10px]">
-                <a :href="rec.explorerUrl || `https://stellar.expert/explorer/testnet/tx/${rec.stellarTxHash}`" target="_blank" class="text-blue-400 hover:underline">
-                  View Stellar TxID ➔
-                </a>
+              <div class="flex items-center justify-between pt-1 border-t border-white/6 text-[10px]">
+<span class="text-slate-500">{{ rec.proofHash?.slice(0, 16) }}...</span>
                 <button @click="handleResetRecord(rec.proofHash)" class="text-slate-500 hover:text-rose-400">
                   Reset Demo
                 </button>
@@ -298,6 +270,24 @@
         </div>
       </div>
     </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-sm">
+      <div class="flex items-center justify-around p-2 rounded-full bg-obsidian-900/70 backdrop-blur-xl border border-white/10 shadow-2xl">
+        <button @click="scrollToVerifier" class="flex flex-col items-center px-4 py-1.5 rounded-full bg-white/10 text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+          <span class="text-[10px] font-sans font-semibold mt-0.5">Verifier</span>
+        </button>
+        <button @click="scrollToHistory" class="flex flex-col items-center px-4 py-1.5 rounded-full text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span class="text-[10px] font-sans font-semibold mt-0.5">History</span>
+        </button>
+        <button @click="isLedgerOpen = true" class="flex flex-col items-center px-4 py-1.5 rounded-full text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+          <span class="text-[10px] font-sans font-semibold mt-0.5">Anchors</span>
+        </button>
+      </div>
+    </nav>
 
     <!-- Receipt Visual Modal -->
     <ReceiptVisualModal
@@ -314,7 +304,6 @@ import confetti from 'canvas-confetti';
 import NavbarLogo from './components/NavbarLogo.vue';
 import DemoPresetBar from './components/DemoPresetBar.vue';
 import LocalBankVerifier from './components/LocalBankVerifier.vue';
-import PollarChainVerifier from './components/PollarChainVerifier.vue';
 import BlueVerificationCard from './components/BlueVerificationCard.vue';
 import ProofCertificateModal from './components/ProofCertificateModal.vue';
 import AntiFraudGuideModal from './components/AntiFraudGuideModal.vue';
@@ -333,7 +322,7 @@ import {
 import { apiUrl } from './utils/api';
 import { MOCK_DEMO_PRESETS } from './data/mockDemoPresets';
 
-const activeRail = ref<'LOCAL_BANK' | 'POLLAR_STELLAR' | 'ZCASH'>('LOCAL_BANK');
+const activeRail = ref<'LOCAL_BANK'>('LOCAL_BANK');
 const currentActivePresetId = ref<string | null>(null);
 const isLoading = ref(false);
 const isLedgerOpen = ref(false);
@@ -348,7 +337,6 @@ const shieldedMemos = ref<any[]>([]);
 const currentPresetVisual = ref<any>(null);
 
 const localVerifierRef = ref<any>(null);
-const pollarVerifierRef = ref<any>(null);
 const authHistoryDashboardRef = ref<any>(null);
 
 const personalHistoryCount = ref(0);
@@ -385,7 +373,7 @@ function mirrorHashToLocalStorage(proofHash: string, metadata: any) {
 
 async function fetchShieldedMemos() {
   try {
-    const res = await fetch(apiUrl('/api/pollar/escrows'));
+    const res = await fetch(apiUrl('/api/receipts/anchors'));
     const json = await res.json();
     if (json.success && json.records) {
       shieldedMemos.value = json.records;
@@ -508,48 +496,18 @@ async function handleVerifyLocal(payload: any) {
   }
 }
 
-async function handleVerifyPollar(payload: any) {
-  isLoading.value = true;
-  try {
-    const res = await fetch(apiUrl('/api/verify/pollar'), {
-      method: 'POST',
-      headers: getAuthHeaders(),
-      body: JSON.stringify(payload)
-    });
-
-    const data = await res.json();
-    if (data.success && data.blueCard) {
-      activeBlueCard.value = data.blueCard;
-      appendToAuditHistory(data.blueCard);
-      authHistoryDashboardRef.value?.refresh?.();
-      await fetchPersonalHistory();
-      if (data.blueCard.status === 'VERIFIED') fireConfetti();
-    } else {
-      alert(data.error || 'Pollar verification error');
-    }
-  } catch (err: any) {
-    alert(err.message || 'Connection error');
-  } finally {
-    isLoading.value = false;
-  }
-}
-
 function handleSelectPreset(presetId: string) {
   currentActivePresetId.value = presetId;
   const p = demoPresets.find(item => item.id === presetId);
   if (p) {
     currentPresetVisual.value = p.receiptVisual || null;
-    if (p.rail === 'LOCAL_BANK') {
+    if (true) {
       activeRail.value = 'LOCAL_BANK';
       localVerifierRef.value?.loadPreset?.(p.payload);
       handleVerifyLocal({
         mode: 'json',
         data: p.payload
       });
-    } else {
-      activeRail.value = 'POLLAR_STELLAR';
-      pollarVerifierRef.value?.loadPreset?.(p.payload);
-      handleVerifyPollar(p.payload);
     }
     return;
   }
@@ -594,15 +552,6 @@ function handleSelectPreset(presetId: string) {
       mode: 'json',
       data: payload
     });
-  } else if (presetId === 'demo-3-pollar-stellar-settlement' || presetId === 'demo-3-zcash-shielded-u1') {
-    activeRail.value = 'POLLAR_STELLAR';
-    const payload = {
-      txid: 'a8f5b3c2d1e09f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e',
-      walletAddress: 'GDPOLLAR7VERIFIER4STELLAR9COMMERCE3LAGOS01',
-      sessionId: '000013260315143022100004998231'
-    };
-    pollarVerifierRef.value?.loadPreset?.(payload);
-    handleVerifyPollar(payload);
   } else if (presetId === 'demo-4-reused-receipt-replay') {
     handleTriggerReplay();
   }
@@ -659,7 +608,7 @@ function handleSelectAuthRecord(rec: AuthenticationHistoryRecord) {
         verified: true
       },
       rail: {
-        type: rec.verificationResult.rail === 'LOCAL_BANK' ? 'NIBSS Instant Payment (NIP)' : 'Pollar Stellar Escrow',
+        type: 'NIBSS Instant Payment (NIP)',
         identifier: rec.transactionReference,
         timestamp: new Date(rec.createdAt).toLocaleString(),
         protocol: 'DualVerifier Engine',
@@ -689,6 +638,15 @@ function scrollToHistory() {
   const el = document.getElementById('my-authentication-history');
   if (el) {
     el.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function scrollToVerifier() {
+  const el = document.getElementById('verifier-section');
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
 

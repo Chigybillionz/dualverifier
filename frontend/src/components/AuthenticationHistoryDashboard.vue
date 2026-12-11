@@ -1,14 +1,14 @@
 <template>
   <section id="my-authentication-history" class="space-y-6 pt-4 sm:pt-6">
     <!-- 1. Dedicated Header & User Identity Banner -->
-    <div class="rounded-3xl bg-gradient-to-r from-[#0E1424] via-[#121B30] to-[#0E1424] border border-slate-800 p-5 sm:p-7 shadow-2xl relative overflow-hidden">
+    <div class="rounded-3xl bg-gradient-to-r from-[#0E1424] via-[#121B30] to-[#0E1424] border border-white/6 p-5 sm:p-7 shadow-2xl relative overflow-hidden">
       <!-- Glow ambient light -->
-      <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-violet-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
         <!-- Title & Decentralized Identity (DID) -->
         <div class="space-y-2">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-800 text-[11px] font-mono font-semibold text-blue-300">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-violet-950/80 border border-violet-800 text-[11px] font-mono font-semibold text-violet-300">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>Private User Space • Cryptographically Isolated</span>
           </div>
@@ -26,9 +26,9 @@
           <!-- DID Pill & Contextual Device Metadata -->
           <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
             <!-- DID Identifier -->
-            <div class="flex items-center space-x-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
+            <div class="flex items-center space-x-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-white/6 text-slate-300">
               <span class="text-slate-500">DID:</span>
-              <span class="text-blue-400 font-bold truncate max-w-[180px] sm:max-w-xs" :title="currentUser?.did">
+              <span class="text-violet-400 font-bold truncate max-w-[180px] sm:max-w-xs" :title="currentUser?.did">
                 {{ currentUser?.did ? truncateDid(currentUser.did) : 'did:key:...' }}
               </span>
               <button
@@ -41,7 +41,7 @@
             </div>
 
             <!-- Active Device Indicator -->
-            <div class="flex items-center space-x-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
+            <div class="flex items-center space-x-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-white/6 text-slate-300">
               <span class="text-slate-500">Device:</span>
               <span class="text-emerald-400 font-bold">
                 {{ currentSession?.deviceName || clientDeviceInfo.deviceName }}
@@ -49,7 +49,7 @@
             </div>
 
             <!-- Privacy-Preserving IP -->
-            <div class="flex items-center space-x-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+            <div class="flex items-center space-x-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-white/6 text-slate-400">
               <span class="text-slate-500">IP:</span>
               <span class="font-mono text-slate-300">{{ currentSession?.ipAddress || '102.89.xxx.xxx' }}</span>
             </div>
@@ -75,7 +75,7 @@
           <button
             @click="isSwitchModalOpen = true"
             type="button"
-            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 hover:text-white border border-slate-700 hover:border-blue-500/50 text-xs font-mono font-bold transition-all shadow-sm flex items-center space-x-2 active:scale-95"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 hover:text-white border border-white/10 hover:border-violet-500/50 text-xs font-mono font-bold transition-all shadow-sm flex items-center space-x-2 active:scale-95"
           >
             <span>👤 Switch Account / Device</span>
           </button>
@@ -84,7 +84,7 @@
             @click="fetchMyHistory"
             :disabled="isLoading"
             type="button"
-            class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-slate-700 text-xs transition-all active:scale-95"
+            class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-white/10 text-xs transition-all active:scale-95"
             title="Refresh My History"
           >
             <svg class="w-4 h-4" :class="{ 'animate-spin': isLoading }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -117,10 +117,10 @@
     <!-- 2. THE 5 CORE METRIC SECTIONS (Requirement 3: Dedicated Dashboard) -->
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4">
       <!-- 1. My Authentication History (Total) -->
-      <div class="p-4 sm:p-5 rounded-2xl bg-[#0E1424] border border-slate-800/90 shadow-md flex flex-col justify-between space-y-2">
+      <div class="p-4 sm:p-5 rounded-2xl bg-surface-1 border border-white/6/90 shadow-md flex flex-col justify-between space-y-2">
         <div class="flex items-center justify-between text-slate-400">
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider">My History</span>
-          <span class="w-6 h-6 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-xs">📜</span>
+          <span class="w-6 h-6 rounded-lg bg-violet-500/10 text-violet-400 flex items-center justify-center text-xs">📜</span>
         </div>
         <div>
           <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">
@@ -131,7 +131,7 @@
       </div>
 
       <!-- 2. My Successful Verifications -->
-      <div class="p-4 sm:p-5 rounded-2xl bg-[#0E1424] border border-slate-800/90 shadow-md flex flex-col justify-between space-y-2">
+      <div class="p-4 sm:p-5 rounded-2xl bg-surface-1 border border-white/6/90 shadow-md flex flex-col justify-between space-y-2">
         <div class="flex items-center justify-between text-emerald-400">
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider">Successful</span>
           <span class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xs">✓</span>
@@ -145,7 +145,7 @@
       </div>
 
       <!-- 3. My Failed Verifications -->
-      <div class="p-4 sm:p-5 rounded-2xl bg-[#0E1424] border border-slate-800/90 shadow-md flex flex-col justify-between space-y-2">
+      <div class="p-4 sm:p-5 rounded-2xl bg-surface-1 border border-white/6/90 shadow-md flex flex-col justify-between space-y-2">
         <div class="flex items-center justify-between text-rose-400">
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider">Failed / Forged</span>
           <span class="w-6 h-6 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center text-xs">⚠</span>
@@ -159,7 +159,7 @@
       </div>
 
       <!-- 4. My Recent Authentication Activity -->
-      <div class="p-4 sm:p-5 rounded-2xl bg-[#0E1424] border border-slate-800/90 shadow-md flex flex-col justify-between space-y-2">
+      <div class="p-4 sm:p-5 rounded-2xl bg-surface-1 border border-white/6/90 shadow-md flex flex-col justify-between space-y-2">
         <div class="flex items-center justify-between text-cyan-400">
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider">Recent Activity</span>
           <span class="w-6 h-6 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xs">⚡</span>
@@ -173,7 +173,7 @@
       </div>
 
       <!-- 5. My Verification Transactions -->
-      <div class="col-span-2 md:col-span-1 p-4 sm:p-5 rounded-2xl bg-[#0E1424] border border-slate-800/90 shadow-md flex flex-col justify-between space-y-2">
+      <div class="col-span-2 md:col-span-1 p-4 sm:p-5 rounded-2xl bg-surface-1 border border-white/6/90 shadow-md flex flex-col justify-between space-y-2">
         <div class="flex items-center justify-between text-amber-400">
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider">Transactions</span>
           <span class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-xs">💰</span>
@@ -188,10 +188,10 @@
     </div>
 
     <!-- 3. CONTROLS: SEARCH, STATUS TABS & DEVICE-AWARE FILTERING -->
-    <div class="rounded-2xl bg-[#0E1424] border border-slate-800 p-4 space-y-4">
+    <div class="rounded-2xl bg-surface-1 border border-white/6 p-4 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <!-- Status Tabs -->
-        <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono">
+        <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-white/6 text-xs font-mono">
           <button
             v-for="tab in filterTabs"
             :key="tab.id"
@@ -200,7 +200,7 @@
             :class="[
               'px-3 py-1.5 rounded-lg transition-all',
               selectedStatus === tab.id
-                ? 'bg-blue-600 text-white font-bold shadow-sm'
+                ? 'bg-violet-600 text-white font-bold shadow-sm'
                 : 'text-slate-400 hover:text-white'
             ]"
           >
@@ -215,7 +215,7 @@
             <select
               v-model="selectedDeviceId"
               @change="handleFilterChange"
-              class="bg-slate-900 border border-slate-800 text-slate-200 text-xs font-mono rounded-xl px-3 py-2 outline-none focus:border-blue-500"
+              class="bg-slate-900 border border-white/6 text-slate-200 text-xs font-mono rounded-xl px-3 py-2 outline-none focus:border-violet-500"
             >
               <option value="ALL">All My Devices (Account-Wide)</option>
               <option :value="clientDeviceInfo.deviceId">This Device Only ({{ clientDeviceInfo.deviceName }})</option>
@@ -232,7 +232,7 @@
               @keyup.enter="handleFilterChange"
               type="text"
               placeholder="Search reference, DID..."
-              class="w-44 sm:w-56 bg-slate-900 border border-slate-800 text-xs font-mono rounded-xl pl-8 pr-3 py-2 text-white placeholder:text-slate-500 outline-none focus:border-blue-500"
+              class="w-44 sm:w-56 bg-slate-900 border border-white/6 text-xs font-mono rounded-xl pl-8 pr-3 py-2 text-white placeholder:text-slate-500 outline-none focus:border-violet-500"
             />
             <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -243,10 +243,10 @@
     </div>
 
     <!-- 4. USER AUTHENTICATION HISTORY TABLE -->
-    <div class="rounded-2xl border border-slate-800 bg-[#0E1424] overflow-hidden shadow-xl">
+    <div class="rounded-2xl border border-white/6 bg-surface-1 overflow-hidden shadow-xl">
       <!-- Loading State -->
       <div v-if="isLoading" class="p-12 text-center text-slate-400 space-y-3">
-        <svg class="animate-spin h-8 w-8 text-blue-400 mx-auto" fill="none" viewBox="0 0 24 24">
+        <svg class="animate-spin h-8 w-8 text-violet-400 mx-auto" fill="none" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
@@ -255,7 +255,7 @@
 
       <!-- Empty State -->
       <div v-else-if="historyRecords.length === 0" class="p-12 text-center space-y-4">
-        <div class="w-14 h-14 rounded-2xl bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mx-auto text-xl">
+        <div class="w-14 h-14 rounded-2xl bg-violet-600/10 border border-violet-500/20 text-violet-400 flex items-center justify-center mx-auto text-xl">
           🔒
         </div>
         <div class="max-w-md mx-auto space-y-1.5">
@@ -270,7 +270,7 @@
       <!-- Table View -->
       <div v-else class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-950 text-slate-400 font-mono uppercase text-[10px] tracking-wider border-b border-slate-800">
+          <thead class="bg-slate-950 text-slate-400 font-mono uppercase text-[10px] tracking-wider border-b border-white/6">
             <tr>
               <th scope="col" class="py-3 px-4">Record ID / Time</th>
               <th scope="col" class="py-3 px-4">Method / DID</th>
@@ -356,7 +356,7 @@
                 <div class="inline-flex items-center gap-1.5 justify-end">
                   <button
                     @click.stop="handleSelectRecord(rec)"
-                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-blue-300 border border-slate-700 hover:border-blue-500/50 transition-colors inline-flex items-center gap-1"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-violet-300 border border-white/10 hover:border-violet-500/50 transition-colors inline-flex items-center gap-1"
                     title="View Attestation Certificate & Proof"
                   >
                     <span>View Proof</span>
@@ -369,7 +369,7 @@
                     @click.stop="promptDeleteRecord(rec)"
                     :disabled="deletingRecordId === rec.id"
                     type="button"
-                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 border border-slate-800 hover:border-rose-800/80 transition-all"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 border border-white/6 hover:border-rose-800/80 transition-all"
                     title="Delete record & reset replay lock to re-verify this receipt"
                   >
                     <svg v-if="deletingRecordId === rec.id" class="w-3.5 h-3.5 animate-spin text-rose-400" fill="none" viewBox="0 0 24 24">
@@ -388,7 +388,7 @@
       </div>
 
       <!-- Pagination Footer -->
-      <div v-if="pagination.totalPages > 1" class="p-3.5 border-t border-slate-800 bg-slate-950 flex items-center justify-between text-xs font-mono text-slate-400">
+      <div v-if="pagination.totalPages > 1" class="p-3.5 border-t border-white/6 bg-slate-950 flex items-center justify-between text-xs font-mono text-slate-400">
         <div>
           Showing page {{ pagination.page }} of {{ pagination.totalPages }} ({{ pagination.total }} records)
         </div>
@@ -396,14 +396,14 @@
           <button
             @click="changePage(pagination.page - 1)"
             :disabled="pagination.page <= 1"
-            class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:bg-slate-850 disabled:opacity-40 disabled:cursor-not-allowed"
+            class="px-3 py-1 rounded-lg bg-slate-900 border border-white/6 hover:bg-slate-850 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Previous
           </button>
           <button
             @click="changePage(pagination.page + 1)"
             :disabled="pagination.page >= pagination.totalPages"
-            class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:bg-slate-850 disabled:opacity-40 disabled:cursor-not-allowed"
+            class="px-3 py-1 rounded-lg bg-slate-900 border border-white/6 hover:bg-slate-850 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Next
           </button>
@@ -461,7 +461,7 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in"
       @click.self="recordToDelete = null"
     >
-      <div class="bg-[#0B101D] border border-rose-500/30 rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl relative overflow-hidden text-left space-y-4">
+      <div class="bg-surface-2 border border-rose-500/30 rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl relative overflow-hidden text-left space-y-4">
         <!-- Ambient Glow -->
         <div class="absolute -top-12 -right-12 w-36 h-36 bg-rose-600/15 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -490,10 +490,10 @@
         </div>
 
         <!-- Record Details Preview Card -->
-        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs font-mono">
+        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-white/6 space-y-2 text-xs font-mono">
           <div class="flex items-center justify-between text-[11px]">
             <span class="text-slate-400">Record ID:</span>
-            <span class="text-blue-400 font-bold">{{ recordToDelete.id }}</span>
+            <span class="text-violet-400 font-bold">{{ recordToDelete.id }}</span>
           </div>
           <div class="flex items-center justify-between text-[11px]">
             <span class="text-slate-400">Reference / Session ID:</span>
@@ -507,7 +507,7 @@
               {{ recordToDelete.verificationResult?.sender || 'N/A' }}
             </span>
           </div>
-          <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-800">
+          <div class="flex items-center justify-between text-[11px] pt-1 border-t border-white/6">
             <span class="text-slate-400">Amount:</span>
             <span class="text-emerald-400 font-bold text-sm">{{ recordToDelete.verificationResult?.amount || 'N/A' }}</span>
           </div>
@@ -515,7 +515,7 @@
 
         <!-- Explainer Text -->
         <p class="text-xs text-slate-300 leading-relaxed font-sans">
-          This record will be permanently deleted from your private history, and its reference hash will be <strong class="text-white">un-anchored from Pollar's anti-replay registry</strong>. You will immediately be able to re-verify this receipt without being blocked as a duplicate.
+          This record will be permanently deleted from your private history, and its reference hash will be <strong class="text-white">removed from the anti-replay registry</strong>. You will immediately be able to re-verify this receipt without being blocked as a duplicate.
         </p>
 
         <!-- Actions -->
@@ -523,7 +523,7 @@
           <button
             @click="recordToDelete = null"
             type="button"
-            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-slate-700 text-xs font-mono font-bold transition-colors"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-white/10 text-xs font-mono font-bold transition-colors"
           >
             Cancel
           </button>
@@ -549,7 +549,7 @@
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in"
       @click.self="isClearConfirmModalOpen = false"
     >
-      <div class="bg-[#0B101D] border border-rose-500/30 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative overflow-hidden text-left space-y-4">
+      <div class="bg-surface-2 border border-rose-500/30 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative overflow-hidden text-left space-y-4">
         <!-- Ambient Glow -->
         <div class="absolute -top-12 -right-12 w-36 h-36 bg-rose-600/15 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -573,14 +573,14 @@
         </div>
 
         <p class="text-xs text-slate-300 leading-relaxed font-sans">
-          This will permanently delete all <strong class="text-white">{{ historyRecords.length }} verification records</strong> from your private account and release all anchored receipts from Pollar's anti-replay locks. You will immediately be able to redo verification for any of them.
+          This will permanently delete all <strong class="text-white">{{ historyRecords.length }} verification records</strong> from your private account and release all anchored receipts from the anti-replay locks. You will immediately be able to redo verification for any of them.
         </p>
 
         <div class="flex items-center justify-end space-x-2 pt-2">
           <button
             @click="isClearConfirmModalOpen = false"
             type="button"
-            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-slate-700 text-xs font-mono font-bold transition-colors"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-white/10 text-xs font-mono font-bold transition-colors"
           >
             Cancel
           </button>

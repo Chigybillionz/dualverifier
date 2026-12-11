@@ -4,13 +4,13 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <span>Recent Forensic Attestations & Pollar Stellar Anchors</span>
+          <span>Recent Forensic Attestations</span>
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 font-mono border border-emerald-800">
             Live Audit Ledger
           </span>
         </h3>
         <p class="text-xs text-slate-400">
-          Permanent session history of verified NIBSS transfers and Pollar Stellar gasless escrows with double-spend protection.
+          Permanent session history of verified NIBSS transfers with anti-replay protection.
         </p>
       </div>
 
@@ -21,10 +21,10 @@
     </div>
 
     <!-- Live Ledger Table -->
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/80 backdrop-blur-xl overflow-hidden shadow-xl">
+    <div class="rounded-2xl border border-white/6 bg-slate-900/80 backdrop-blur-xl overflow-hidden shadow-xl">
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="bg-slate-950 text-slate-400 font-mono uppercase text-[10px] tracking-wider border-b border-slate-800">
+          <thead class="bg-slate-950 text-slate-400 font-mono uppercase text-[10px] tracking-wider border-b border-white/6">
             <tr>
               <th scope="col" class="py-3 px-4">Time</th>
               <th scope="col" class="py-3 px-4">Rail</th>
@@ -53,7 +53,7 @@
                   class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold"
                   :class="item.rail === 'LOCAL_BANK' ? 'bg-emerald-950 text-emerald-300 border border-emerald-800' : 'bg-emerald-950 text-emerald-300 border border-emerald-800'"
                 >
-                  {{ item.rail === 'LOCAL_BANK' ? 'Web2 NIBSS' : 'Pollar Stellar' }}
+                  Web2 NIBSS
                 </span>
               </td>
 
@@ -73,7 +73,7 @@
 
               <!-- Zcash 512B Memo Hash -->
               <td class="py-3 px-4 font-mono text-[11px] text-slate-400 whitespace-nowrap truncate max-w-[140px]" :title="item.proofHash">
-                <span class="text-blue-400">{{ item.proofHash.slice(0, 8) }}...{{ item.proofHash.slice(-6) }}</span>
+                <span class="text-violet-400">{{ item.proofHash.slice(0, 8) }}...{{ item.proofHash.slice(-6) }}</span>
               </td>
 
               <!-- Verdict Badge -->
@@ -96,7 +96,7 @@
               <td class="py-3 px-4 text-right whitespace-nowrap">
                 <button
                   @click.stop="$emit('select-history-item', item)"
-                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-blue-300 border border-slate-700 hover:border-blue-500/50 transition-colors inline-flex items-center gap-1"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-violet-300 border border-white/10 hover:border-violet-500/50 transition-colors inline-flex items-center gap-1"
                 >
                   <span>View Proof</span>
                   <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -116,7 +116,7 @@
 export interface HistoryAuditItem {
   id: string;
   timestamp: string;
-  rail: 'LOCAL_BANK' | 'POLLAR_STELLAR' | 'ZCASH';
+  rail: 'LOCAL_BANK';
   sender: string;
   receiver: string;
   amount: string;

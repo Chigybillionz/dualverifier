@@ -38,7 +38,7 @@ export interface AuthenticationHistoryRecord {
   userAgent: string;
   transactionReference: string;
   verificationResult: {
-    rail: 'LOCAL_BANK' | 'POLLAR_STELLAR' | 'ONCHAIN';
+    rail: 'LOCAL_BANK';
     badgeTitle: string;
     badgeColor: 'blue' | 'amber' | 'crimson' | 'emerald';
     sender: string;
@@ -46,7 +46,7 @@ export interface AuthenticationHistoryRecord {
     amount: string;
     currency: string;
     proofHash: string;
-    stellarTxHash?: string;
+    anchorTxId?: string;
     memoText?: string;
     flags: string[];
   };
@@ -148,7 +148,7 @@ export const PRESET_ACCOUNTS = [
     displayName: 'Bob Adebayo (Laptop)',
     device: 'MacBook Pro M3',
     deviceType: 'desktop' as const,
-    authMethod: 'DID_POLLAR_WEB3'
+    authMethod: 'DID_LOCAL'
   },
   {
     label: 'Developer Account (Internal Diagnostics)',
